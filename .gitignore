@@ -1,0 +1,12 @@
+# Construct 2 autosave & backup files
+*.autosave
+*.backup*
+
+# Cordova build outputs (generated in CI / local build)
+export/platforms/
+export/plugins/
+export/node_modules/
+
+# OS files
+.DS_Store
+Thumbs.db
