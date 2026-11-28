@@ -21,17 +21,10 @@
 		"density": "xhdpi"
 	}],
 	"plugins": [
-		{ "id": "cordova-custom-config", "version": null },
-		{ "id": "cordova-plugin-statusbar", "version": null },
-		{ "id": "cordova-plugin-whitelist", "version": null }
+		{ "id": "cordova-plugin-statusbar", "version": null }
 	],
 	"android": {
 		"min": 23,
-		"target": 26,
-		"plugins": []
-	},
-	"ios": {
-		"target": "8.0",
 		"plugins": []
 	}
 }
