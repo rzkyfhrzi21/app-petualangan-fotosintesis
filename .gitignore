@@ -1,11 +1,12 @@
-# Construct 2 autosave & backup files
+# Construct 2 editor state, autosave & backup files
+*.uistate.xml
 *.autosave
 *.backup*
 
 # Cordova build outputs (generated in CI / local build)
-export/platforms/
-export/plugins/
-export/node_modules/
+export-fotosintesis/platforms/
+export-fotosintesis/plugins/
+export-fotosintesis/node_modules/
 
 # OS files
 .DS_Store
