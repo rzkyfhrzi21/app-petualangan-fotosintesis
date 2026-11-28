@@ -1,0 +1,338 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<c2eventsheet>
+    <!--All the 'name' attributes are ignored by Construct 2 - they are there for readability only.-->
+    <name>ES_Splash</name>
+    <events>
+        <variable comment="Status musik latar (1 = Aktif, 0 = Nonaktif)." constant="0" name="DB_MusikAktif" sid="998533499934732" static="0" type="number">1</variable>
+        <variable comment="Status efek suara (1 = Aktif, 0 = Nonaktif)." constant="0" name="DB_SfxAktif" sid="928856506894404" static="0" type="number">1</variable>
+        <variable comment="Menyimpan skor berjalan pada sesi kuis (0–100)." constant="0" name="DB_Skor" sid="129384121976702" static="0" type="number">0</variable>
+        <variable comment="Menyimpan nomor level yang dipilih pemain (1, 2, atau 3)." constant="0" name="DB_LevelDipilih" sid="366819192616817" static="0" type="number">1</variable>
+        <variable comment="Menentukan status gembok (1 = hanya Level 1 terbuka, 2 = Level 1 &amp; 2 terbuka, 3 = semua terbuka)." constant="0" name="DB_LevelTerbuka" sid="465409553537254" static="0" type="number">1</variable>
+        <variable comment="Menyimpan rekor bintang tertinggi Level 1 (0–3)." constant="0" name="DB_BintangLevel1" sid="799533763711677" static="0" type="number">0</variable>
+        <variable comment="Menyimpan rekor bintang tertinggi Level 2 (0–3)." constant="0" name="DB_BintangLevel2" sid="198382460364194" static="0" type="number">0</variable>
+        <variable comment="Menyimpan rekor bintang tertinggi Level 3 (0–3)." constant="0" name="DB_BintangLevel3" sid="260823043339745" static="0" type="number">0</variable>
+        <variable comment="Menghitung persentase animasi bilah memuat dari 0 sampai 100." constant="0" name="Splash_Progress" sid="114523412472408" static="0" type="number">0</variable>
+        <event-block sid="793016783951776">
+            <conditions>
+                <condition id="-2" name="On start of layout" sid="308856084014824" type="System" />
+            </conditions>
+            <actions>
+                <action id="-5" name="Set width" sid="507079118374947" type="Hud_BarFill">
+                    <param id="0" name="Width">0</param>
+                </action>
+                <action id="-9" name="Set value" sid="902391569500084" type="System">
+                    <param id="0" name="Variable">Splash_Progress</param>
+                    <param id="1" name="Value">0</param>
+                </action>
+                <action id="5" name="Check item exists" sid="286147569818355" type="LocalStorage">
+                    <param id="0" name="Key">&quot;DB_LevelTerbuka&quot;</param>
+                </action>
+                <action id="5" name="Check item exists" sid="562380280240014" type="LocalStorage">
+                    <param id="0" name="Key">&quot;DB_MusikAktif&quot;</param>
+                </action>
+                <action id="5" name="Check item exists" sid="763829934804714" type="LocalStorage">
+                    <param id="0" name="Key">&quot;DB_SfxAktif&quot;</param>
+                </action>
+                <action id="5" name="Check item exists" sid="387762942604458" type="LocalStorage">
+                    <param id="0" name="Key">&quot;DB_BintangLevel1&quot;</param>
+                </action>
+                <action id="5" name="Check item exists" sid="254295561956891" type="LocalStorage">
+                    <param id="0" name="Key">&quot;DB_BintangLevel2&quot;</param>
+                </action>
+                <action id="5" name="Check item exists" sid="435837154704777" type="LocalStorage">
+                    <param id="0" name="Key">&quot;DB_BintangLevel3&quot;</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="580819962814726">
+            <conditions>
+                <condition id="9" name="On item exists" sid="506448472816699" type="LocalStorage">
+                    <param id="0" name="Key">&quot;DB_LevelTerbuka&quot;</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="1" name="Get item" sid="458820573718915" type="LocalStorage">
+                    <param id="0" name="Key">&quot;DB_LevelTerbuka&quot;</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="569593437672084">
+            <conditions>
+                <condition id="9" name="On item exists" sid="368986420534386" type="LocalStorage">
+                    <param id="0" name="Key">&quot;DB_SfxAktif&quot;</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="1" name="Get item" sid="146927110149432" type="LocalStorage">
+                    <param id="0" name="Key">&quot;DB_SfxAktif&quot;</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="970153694220285">
+            <conditions>
+                <condition id="9" name="On item exists" sid="121320473958583" type="LocalStorage">
+                    <param id="0" name="Key">&quot;DB_MusikAktif&quot;</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="1" name="Get item" sid="335934054885375" type="LocalStorage">
+                    <param id="0" name="Key">&quot;DB_MusikAktif&quot;</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="440161346664589">
+            <conditions>
+                <condition id="9" name="On item exists" sid="788501039853497" type="LocalStorage">
+                    <param id="0" name="Key">&quot;DB_BintangLevel1&quot;</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="1" name="Get item" sid="477829707282814" type="LocalStorage">
+                    <param id="0" name="Key">&quot;DB_BintangLevel1&quot;</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="751162239121693">
+            <conditions>
+                <condition id="9" name="On item exists" sid="407503308027601" type="LocalStorage">
+                    <param id="0" name="Key">&quot;DB_BintangLevel2&quot;</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="1" name="Get item" sid="220463931976789" type="LocalStorage">
+                    <param id="0" name="Key">&quot;DB_BintangLevel2&quot;</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="842994754333325">
+            <conditions>
+                <condition id="9" name="On item exists" sid="292036655310113" type="LocalStorage">
+                    <param id="0" name="Key">&quot;DB_BintangLevel3&quot;</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="1" name="Get item" sid="996643094350172" type="LocalStorage">
+                    <param id="0" name="Key">&quot;DB_BintangLevel3&quot;</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="131612592309166">
+            <conditions>
+                <condition id="10" name="On item missing" sid="238273173144070" type="LocalStorage">
+                    <param id="0" name="Key">&quot;DB_LevelTerbuka&quot;</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="-9" name="Set value" sid="831180237943158" type="System">
+                    <param id="0" name="Variable">DB_LevelTerbuka</param>
+                    <param id="1" name="Value">1</param>
+                </action>
+                <action id="0" name="Set item" sid="509551859561685" type="LocalStorage">
+                    <param id="0" name="Key">&quot;DB_LevelTerbuka&quot;</param>
+                    <param id="1" name="Value">1</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="136204303711108">
+            <conditions>
+                <condition id="10" name="On item missing" sid="649524228775703" type="LocalStorage">
+                    <param id="0" name="Key">&quot;DB_SfxAktif&quot;</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="-9" name="Set value" sid="571865876958282" type="System">
+                    <param id="0" name="Variable">DB_SfxAktif</param>
+                    <param id="1" name="Value">1</param>
+                </action>
+                <action id="0" name="Set item" sid="990787219014619" type="LocalStorage">
+                    <param id="0" name="Key">&quot;DB_SfxAktif&quot;</param>
+                    <param id="1" name="Value">1</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="271921706166561">
+            <conditions>
+                <condition id="10" name="On item missing" sid="103380787623912" type="LocalStorage">
+                    <param id="0" name="Key">&quot;DB_MusikAktif&quot;</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="-9" name="Set value" sid="252205040197291" type="System">
+                    <param id="0" name="Variable">DB_MusikAktif</param>
+                    <param id="1" name="Value">1</param>
+                </action>
+                <action id="0" name="Set item" sid="730048582930826" type="LocalStorage">
+                    <param id="0" name="Key">&quot;DB_MusikAktif&quot;</param>
+                    <param id="1" name="Value">1</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="446353498433693">
+            <conditions>
+                <condition id="10" name="On item missing" sid="995357770347840" type="LocalStorage">
+                    <param id="0" name="Key">&quot;DB_BintangLevel1&quot;</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="-9" name="Set value" sid="185481392066650" type="System">
+                    <param id="0" name="Variable">DB_BintangLevel1</param>
+                    <param id="1" name="Value">0</param>
+                </action>
+                <action id="0" name="Set item" sid="521720638444868" type="LocalStorage">
+                    <param id="0" name="Key">&quot;DB_BintangLevel1&quot;</param>
+                    <param id="1" name="Value">0</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="423709030743760">
+            <conditions>
+                <condition id="10" name="On item missing" sid="508118871801964" type="LocalStorage">
+                    <param id="0" name="Key">&quot;DB_BintangLevel2&quot;</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="-9" name="Set value" sid="149994374048649" type="System">
+                    <param id="0" name="Variable">DB_BintangLevel2</param>
+                    <param id="1" name="Value">0</param>
+                </action>
+                <action id="0" name="Set item" sid="356492620981608" type="LocalStorage">
+                    <param id="0" name="Key">&quot;DB_BintangLevel2&quot;</param>
+                    <param id="1" name="Value">0</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="273452542101431">
+            <conditions>
+                <condition id="10" name="On item missing" sid="576951751968681" type="LocalStorage">
+                    <param id="0" name="Key">&quot;DB_BintangLevel3&quot;</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="-9" name="Set value" sid="335397311857014" type="System">
+                    <param id="0" name="Variable">DB_BintangLevel3</param>
+                    <param id="1" name="Value">0</param>
+                </action>
+                <action id="0" name="Set item" sid="797177905398978" type="LocalStorage">
+                    <param id="0" name="Key">&quot;DB_BintangLevel3&quot;</param>
+                    <param id="1" name="Value">0</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="498058280329278">
+            <conditions>
+                <condition id="1" name="On item get" sid="772369462727271" type="LocalStorage">
+                    <param id="0" name="Key">&quot;DB_LevelTerbuka&quot;</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="-9" name="Set value" sid="937666529737246" type="System">
+                    <param id="0" name="Variable">DB_LevelTerbuka</param>
+                    <param id="1" name="Value">int(LocalStorage.ItemValue)</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="171459453591700">
+            <conditions>
+                <condition id="1" name="On item get" sid="393675295007485" type="LocalStorage">
+                    <param id="0" name="Key">&quot;DB_MusikAktif&quot;</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="-9" name="Set value" sid="890928674396160" type="System">
+                    <param id="0" name="Variable">DB_MusikAktif</param>
+                    <param id="1" name="Value">int(LocalStorage.ItemValue)</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="147032602415482">
+            <conditions>
+                <condition id="1" name="On item get" sid="352115651320067" type="LocalStorage">
+                    <param id="0" name="Key">&quot;DB_SfxAktif&quot;</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="-9" name="Set value" sid="360727893013232" type="System">
+                    <param id="0" name="Variable">DB_SfxAktif</param>
+                    <param id="1" name="Value">int(LocalStorage.ItemValue)</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="132034410830038">
+            <conditions>
+                <condition id="1" name="On item get" sid="894996326316780" type="LocalStorage">
+                    <param id="0" name="Key">&quot;DB_BintangLevel1&quot;</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="-9" name="Set value" sid="758926410874724" type="System">
+                    <param id="0" name="Variable">DB_BintangLevel1</param>
+                    <param id="1" name="Value">int(LocalStorage.ItemValue)</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="587548500029095">
+            <conditions>
+                <condition id="1" name="On item get" sid="897083654358461" type="LocalStorage">
+                    <param id="0" name="Key">&quot;DB_BintangLevel2&quot;</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="-9" name="Set value" sid="734948980888223" type="System">
+                    <param id="0" name="Variable">DB_BintangLevel2</param>
+                    <param id="1" name="Value">int(LocalStorage.ItemValue)</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="213084060240752">
+            <conditions>
+                <condition id="1" name="On item get" sid="455383101276458" type="LocalStorage">
+                    <param id="0" name="Key">&quot;DB_BintangLevel3&quot;</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="-9" name="Set value" sid="668015681992970" type="System">
+                    <param id="0" name="Variable">DB_BintangLevel3</param>
+                    <param id="1" name="Value">int(LocalStorage.ItemValue)</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="298009740141942">
+            <conditions>
+                <condition id="-6" name="Every X seconds" sid="688183711950329" type="System">
+                    <param id="0" name="Interval (seconds)">0.02</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="-10" name="Add to" sid="585634925706181" type="System">
+                    <param id="0" name="Variable">Splash_Progress</param>
+                    <param id="1" name="Value">1</param>
+                </action>
+                <action id="-5" name="Set width" sid="656866612116156" type="Hud_BarFill">
+                    <param id="0" name="Width">(Splash_Progress / 100) * 448</param>
+                </action>
+            </actions>
+            <sub-events>
+                <event-block sid="679588874806862">
+                    <conditions>
+                        <condition id="-14" name="Compare variable" sid="824192074275469" type="System">
+                            <param id="0" name="Variable">Splash_Progress</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">100</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="0" name="Set text" sid="559751158998074" type="Txt_Memuat">
+                            <param id="0" name="Text">&quot;Siap Bermain!&quot;</param>
+                        </action>
+                        <action id="-16" name="Wait" sid="326949007438285" type="System">
+                            <param id="0" name="Seconds">0.3</param>
+                        </action>
+                        <action id="-2" name="Go to layout" sid="901148741697044" type="System">
+                            <param id="0" name="Layout">L_MenuUtama</param>
+                        </action>
+                    </actions>
+                </event-block>
+            </sub-events>
+        </event-block>
+    </events>
+</c2eventsheet>

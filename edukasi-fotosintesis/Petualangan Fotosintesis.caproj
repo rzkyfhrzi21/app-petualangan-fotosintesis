@@ -1,0 +1,1770 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<c2project>
+    <name>Petualangan Fotosintesis</name>
+    <description>Game edukasi kuis petualangan 2D berbasis Android yang dirancang untuk membantu siswa kelas IV SD memahami materi IPAS tentang fotosintesis melalui alur belajar yang interaktif dan menyenangkan.</description>
+    <version>1.0.0.0</version>
+    <author>Mila Sovia</author>
+    <author-email>mila@gmail.com</author-email>
+    <author-website></author-website>
+    <app-id>com.mila.fotosintesis</app-id>
+    <unique-id>2a7g1tzojtwwb</unique-id>
+    <saved-with-version>26200</saved-with-version>
+    <used-plugins>
+        <plugin author="Scirra" id="Audio" version="1">Audio</plugin>
+        <plugin author="Scirra" id="Function" version="1">Function</plugin>
+        <plugin author="Scirra" id="LocalStorage" version="1">Local storage</plugin>
+        <plugin author="Scirra" id="Sprite" version="1">Sprite</plugin>
+        <plugin author="Scirra" id="Text" version="1">Text</plugin>
+        <plugin author="Scirra" id="Touch" version="1">Touch</plugin>
+    </used-plugins>
+    <used-behaviors>
+        <behavior author="Scirra" id="Sin" version="1">Sine</behavior>
+    </used-behaviors>
+    <used-effects />
+    <configurations>
+        <configuration exporter-descname="HTML5" exporter-id="html5" name="HTML5" />
+    </configurations>
+    <window-size>
+        <width>1280</width>
+        <height>720</height>
+    </window-size>
+    <pixel-rounding>0</pixel-rounding>
+    <preview-effects>1</preview-effects>
+    <first-layout>L_Splash</first-layout>
+    <use-loader-layout>1</use-loader-layout>
+    <configuration-settings>
+        <prop name="Clear background">Yes</prop>
+        <prop name="Downscaling">Medium quality</prop>
+        <prop name="Enable WebGL">On</prop>
+        <prop name="Fullscreen in browser">Letterbox scale</prop>
+        <prop name="Fullscreen scaling">High quality</prop>
+        <prop name="Loader style">Construct 2 splash</prop>
+        <prop name="Orientations">Landscape</prop>
+        <prop name="Pause on unfocus">Yes</prop>
+        <prop name="Physics engine">Box2D asm.js</prop>
+        <prop name="Preload sounds">Yes</prop>
+        <prop name="Preview browser">(default)</prop>
+        <prop name="Sampling">Linear</prop>
+        <prop name="Use high-DPI display">Yes</prop>
+    </configuration-settings>
+    <object-folder>
+        <object-folder name="Global">
+            <object-type name="Audio" sid="232705093755145">
+                <plugin id="Audio" />
+            </object-type>
+            <object-type name="Function" sid="289461917905652">
+                <plugin id="Function" />
+            </object-type>
+            <object-type name="Touch" sid="694139049670913">
+                <plugin id="Touch" />
+            </object-type>
+            <object-type name="LocalStorage" sid="437222741664879">
+                <plugin id="LocalStorage" />
+            </object-type>
+        </object-folder>
+        <object-folder name="Background">
+            <object-type name="Bg_HutanUtama" sid="151165178707648">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="520413402745865" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\HYPE 7 AMD X8-1\OneDrive\Documents\App Fotosintesis\Gemini_Generated_Image_hx3byjhx3byjhx3b.jpg" />
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Bg_LangitBukit" sid="802286268619594">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="108505015885301" speed="0">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\upgra\OneDrive\Documents\Asset\Gemini_Generated_Image_6gj2bs6gj2bs6gj2 (1).jpg" />
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Overlay_Gelap" sid="285164634970787">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="692498797628016" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\HYPE 7 AMD X8-1\OneDrive\Documents\App Fotosintesis\output\Gemini_Generated_Image_hx3byjhx3byjhx3b (7).png" />
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Overlay_Gelap_Hasil" sid="433014884882112">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="179909476890483" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\HYPE 7 AMD X8-1\OneDrive\Documents\App Fotosintesis\output\Gemini_Generated_Image_hx3byjhx3byjhx3b (7).png" />
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Overlay_Gelap_Bahas" sid="350327981818038">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="770240715534224" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\HYPE 7 AMD X8-1\OneDrive\Documents\App Fotosintesis\output\Gemini_Generated_Image_hx3byjhx3byjhx3b (7).png" />
+                    </animation>
+                </animation-folder>
+            </object-type>
+        </object-folder>
+        <object-folder name="Tombol">
+            <object-type name="Btn_Materi" sid="867567138733699">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="516498014772109" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\HYPE 7 AMD X8-1\OneDrive\Documents\App Fotosintesis\output\Gemini_Generated_Image.png">
+                            <collision-poly>
+                                <point x="0.0205128" y="0.1" />
+                                <point x="0.5" y="0.0075" />
+                                <point x="0.979487" y="0.1" />
+                                <point x="0.994359" y="0.5" />
+                                <point x="0.98" y="0.9025" />
+                                <point x="0.5" y="0.9925" />
+                                <point x="0.02" y="0.9025" />
+                                <point x="0.00564103" y="0.5" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Btn_Mulai" sid="290614473035998">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="126500836132768" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\HYPE 7 AMD X8-1\OneDrive\Documents\App Fotosintesis\output\Gemini_Generated_Image.png">
+                            <collision-poly>
+                                <point x="0.0276498" y="0.104348" />
+                                <point x="0.5" y="0.0130435" />
+                                <point x="0.97235" y="0.104348" />
+                                <point x="0.989631" y="0.5" />
+                                <point x="0.97235" y="0.895652" />
+                                <point x="0.5" y="0.986957" />
+                                <point x="0.0276498" y="0.895652" />
+                                <point x="0.0103687" y="0.5" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Btn_Pengaturan" sid="433263324292234">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="722761864775148" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\HYPE 7 AMD X8-1\OneDrive\Documents\App Fotosintesis\output\Gemini_Generated_Image.png">
+                            <collision-poly>
+                                <point x="0.0205128" y="0.113793" />
+                                <point x="0.5" y="0.0244828" />
+                                <point x="0.979487" y="0.113793" />
+                                <point x="0.994359" y="0.5" />
+                                <point x="0.98" y="0.888621" />
+                                <point x="0.5" y="0.975517" />
+                                <point x="0.02" y="0.888621" />
+                                <point x="0.00564103" y="0.5" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Btn_Petunjuk" sid="385071411403963">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="833766900878587" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.508772" original-source="C:\Users\HYPE 7 AMD X8-1\OneDrive\Documents\App Fotosintesis\output\Gemini_Generated_Image.png">
+                            <collision-poly>
+                                <point x="0.0204447" y="0.127379" />
+                                <point x="0.498339" y="0.0411751" />
+                                <point x="0.976233" y="0.127379" />
+                                <point x="0.991055" y="0.500154" />
+                                <point x="0.976744" y="0.875258" />
+                                <point x="0.498339" y="0.959133" />
+                                <point x="0.0199336" y="0.875258" />
+                                <point x="0.00562228" y="0.500154" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Btn_TabMateri" sid="677902243515254">
+                <plugin id="Sprite" />
+                <instance-variables>
+                    <instance-variable name="TabNomor" sid="190186781755548" type="number" />
+                </instance-variables>
+                <animation-folder>
+                    <animation framecount="2" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="754271653263167" speed="0">
+                        <frame duration="1" hotspotX="0.497368" hotspotY="0.5" original-source="D:\@UNDERGROUND DEV\@edukasi-tanaman\assets\layout materi\26-11-2026_18-28-29_002_BG-ORIG.png">
+                            <collision-poly>
+                                <point x="0.0368421" y="0.125" />
+                                <point x="0.5" y="0.00892857" />
+                                <point x="0.963158" y="0.125" />
+                                <point x="1" y="0.5" />
+                                <point x="0.960526" y="0.866071" />
+                                <point x="0.5" y="0.991071" />
+                                <point x="0.0394737" y="0.866071" />
+                                <point x="0" y="0.5" />
+                            </collision-poly>
+                        </frame>
+                        <frame duration="0" hotspotX="0.5" hotspotY="0.5" original-source="D:\@UNDERGROUND DEV\@edukasi-tanaman\assets\layout materi\26-11-2026_18-28-28_001_BG-ORIG.png">
+                            <collision-poly>
+                                <point x="0.0447368" y="0.139344" />
+                                <point x="0.5" y="0" />
+                                <point x="0.955263" y="0.139344" />
+                                <point x="1" y="0.5" />
+                                <point x="0.955263" y="0.860656" />
+                                <point x="0.5" y="0.991803" />
+                                <point x="0.0447368" y="0.860656" />
+                                <point x="0" y="0.5" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Btn_Tentang" sid="932454296600827">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="665725194289396" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\HYPE 7 AMD X8-1\OneDrive\Documents\App Fotosintesis\output\Gemini_Generated_Image.png">
+                            <collision-poly>
+                                <point x="0.0205128" y="0.113793" />
+                                <point x="0.5" y="0.0244828" />
+                                <point x="0.979487" y="0.113793" />
+                                <point x="0.994359" y="0.5" />
+                                <point x="0.98" y="0.888621" />
+                                <point x="0.5" y="0.975517" />
+                                <point x="0.02" y="0.888621" />
+                                <point x="0.00564103" y="0.5" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Btn_TutupMerah" sid="440762547548049">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="516766783920420" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\HYPE 7 AMD X8-1\OneDrive\Documents\App Fotosintesis\output\Gemini_Generated_Image.png">
+                            <collision-poly>
+                                <point x="0.151786" y="0.1475" />
+                                <point x="0.5" y="0.0025" />
+                                <point x="0.84949" y="0.14625" />
+                                <point x="0.997449" y="0.5" />
+                                <point x="0.84949" y="0.85375" />
+                                <point x="0.5" y="0.9975" />
+                                <point x="0.15051" y="0.85375" />
+                                <point x="0.00255102" y="0.5" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Btn_TutupPopup" sid="213282594351021">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="312974551659963" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\HYPE 7 AMD X8-1\OneDrive\Documents\App Fotosintesis\output\BUTON HIJAU.png">
+                            <collision-poly>
+                                <point x="0.0191638" y="0.144295" />
+                                <point x="0.5" y="0.00671141" />
+                                <point x="0.980836" y="0.144295" />
+                                <point x="0.998839" y="0.5" />
+                                <point x="0.977933" y="0.838926" />
+                                <point x="0.5" y="0.993289" />
+                                <point x="0.0220674" y="0.838926" />
+                                <point x="0.00116144" y="0.5" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Icon_Sakelar_Musik" sid="583753576674991">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="2" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="974171248033248" speed="0">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\HYPE 7 AMD X8-1\OneDrive\Documents\App Fotosintesis\output\Gemini_Generated_Image (1).png">
+                            <collision-poly>
+                                <point x="0.0749729" y="0.164391" />
+                                <point x="0.5" y="0.0249475" />
+                                <point x="0.925027" y="0.164391" />
+                                <point x="0.98468" y="0.5" />
+                                <point x="0.925027" y="0.835609" />
+                                <point x="0.5" y="0.975052" />
+                                <point x="0.0749729" y="0.835609" />
+                                <point x="0.01532" y="0.5" />
+                            </collision-poly>
+                        </frame>
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\HYPE 7 AMD X8-1\OneDrive\Documents\App Fotosintesis\output\Gemini_Generated_Image (2).png">
+                            <collision-poly>
+                                <point x="0.0818815" y="0.157718" />
+                                <point x="0.5" y="0.0100671" />
+                                <point x="0.918118" y="0.157718" />
+                                <point x="0.991289" y="0.5" />
+                                <point x="0.918118" y="0.842282" />
+                                <point x="0.5" y="0.989933" />
+                                <point x="0.0818815" y="0.842282" />
+                                <point x="0.0087108" y="0.5" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Icon_Sakelar_Sfx" sid="687192490782161">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="2" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="883613352054852" speed="0">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\HYPE 7 AMD X8-1\OneDrive\Documents\App Fotosintesis\output\Gemini_Generated_Image (1).png">
+                            <collision-poly>
+                                <point x="0.0634573" y="0.150246" />
+                                <point x="0.5" y="0.00492611" />
+                                <point x="0.936543" y="0.150246" />
+                                <point x="0.997812" y="0.5" />
+                                <point x="0.936543" y="0.849754" />
+                                <point x="0.5" y="0.995074" />
+                                <point x="0.0634573" y="0.849754" />
+                                <point x="0.00218818" y="0.5" />
+                            </collision-poly>
+                        </frame>
+                        <frame duration="1" hotspotX="0.495495" hotspotY="0.5" original-source="C:\Users\HYPE 7 AMD X8-1\OneDrive\Documents\App Fotosintesis\output\Gemini_Generated_Image (2).png">
+                            <collision-poly>
+                                <point x="0.0811439" y="0.169942" />
+                                <point x="0.495495" y="0.0275647" />
+                                <point x="0.909847" y="0.169942" />
+                                <point x="0.982359" y="0.5" />
+                                <point x="0.909847" y="0.830058" />
+                                <point x="0.495495" y="0.972435" />
+                                <point x="0.0811439" y="0.830058" />
+                                <point x="0.00863233" y="0.5" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Btn_OkeTerkunci" sid="232515507262943">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="607618127574770" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\HYPE 7 AMD X8-1\OneDrive\Documents\App Fotosintesis\output\Gemini_Generated_Image.png">
+                            <collision-poly>
+                                <point x="0.0276498" y="0.104348" />
+                                <point x="0.5" y="0.0130435" />
+                                <point x="0.97235" y="0.104348" />
+                                <point x="0.989631" y="0.5" />
+                                <point x="0.97235" y="0.895652" />
+                                <point x="0.5" y="0.986957" />
+                                <point x="0.0276498" y="0.895652" />
+                                <point x="0.0103687" y="0.5" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Btn_Level3" sid="337529909227135">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="745843880512231" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="D:\@UNDERGROUND DEV\@edukasi-tanaman\assets\layout pilih level\28-11-2026_19-08-07_001_BG-ORIG.png">
+                            <collision-poly>
+                                <point x="0.133581" y="0.143919" />
+                                <point x="0.5" y="0.0506604" />
+                                <point x="0.866419" y="0.143919" />
+                                <point x="0.923999" y="0.5" />
+                                <point x="0.879505" y="0.87021" />
+                                <point x="0.5" y="0.96347" />
+                                <point x="0.128347" y="0.861732" />
+                                <point x="0.0760011" y="0.5" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Btn_Kembali" sid="324416852447530">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="399496656524930" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="D:\@UNDERGROUND DEV\@edukasi-tanaman\assets\layout pilih level\26-11-2026_21-23-27_009_BG-ORIG.png">
+                            <collision-poly>
+                                <point x="0.147368" y="0.147368" />
+                                <point x="0.5" y="0" />
+                                <point x="0.852632" y="0.147368" />
+                                <point x="1" y="0.5" />
+                                <point x="0.852632" y="0.852632" />
+                                <point x="0.5" y="1" />
+                                <point x="0.147368" y="0.852632" />
+                                <point x="0" y="0.5" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Btn_HomeMateri" sid="547300838022919">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="659813787588637" speed="0">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="D:\@UNDERGROUND DEV\@edukasi-tanaman\assets\layout materi\26-11-2026_18-36-02_003_BG-ORIG.png">
+                            <collision-poly>
+                                <point x="0.148936" y="0.146597" />
+                                <point x="0.5" y="0.0026178" />
+                                <point x="0.851064" y="0.146597" />
+                                <point x="0.99734" y="0.5" />
+                                <point x="0.848404" y="0.850785" />
+                                <point x="0.5" y="0.997382" />
+                                <point x="0.151596" y="0.850785" />
+                                <point x="0.00265957" y="0.5" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Btn_Level2" sid="163127574891707">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="698807463713160" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="D:\@UNDERGROUND DEV\@edukasi-tanaman\assets\layout pilih level\28-11-2026_19-08-08_003_BG-ORIG.png">
+                            <collision-poly>
+                                <point x="0.135531" y="0.145783" />
+                                <point x="0.5" y="0.053013" />
+                                <point x="0.864469" y="0.145783" />
+                                <point x="0.921743" y="0.5" />
+                                <point x="0.877486" y="0.868272" />
+                                <point x="0.5" y="0.961043" />
+                                <point x="0.130324" y="0.859838" />
+                                <point x="0.0782564" y="0.5" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Btn_Level1" sid="324903390427417">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="455353481360548" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="D:\@UNDERGROUND DEV\@edukasi-tanaman\assets\layout pilih level\28-11-2026_19-08-08_002_BG-ORIG.png">
+                            <collision-poly>
+                                <point x="0.1355" y="0.145865" />
+                                <point x="0.5" y="0.0531158" />
+                                <point x="0.8645" y="0.145865" />
+                                <point x="0.921779" y="0.5" />
+                                <point x="0.877518" y="0.868187" />
+                                <point x="0.5" y="0.960937" />
+                                <point x="0.130292" y="0.859756" />
+                                <point x="0.078221" y="0.5" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Btn_BatalKeluar" sid="589370481332335">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="898280465463822" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\HYPE 7 AMD X8-1\OneDrive\Documents\App Fotosintesis\output\Gemini_Generated_Image.png">
+                            <collision-poly>
+                                <point x="0.0205128" y="0.1" />
+                                <point x="0.5" y="0.0075" />
+                                <point x="0.979487" y="0.1" />
+                                <point x="0.994359" y="0.5" />
+                                <point x="0.98" y="0.9025" />
+                                <point x="0.5" y="0.9925" />
+                                <point x="0.02" y="0.9025" />
+                                <point x="0.00564103" y="0.5" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Btn_YaKeluar" sid="564547590005418">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="868475311843952" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\HYPE 7 AMD X8-1\OneDrive\Documents\App Fotosintesis\output\Gemini_Generated_Image.png">
+                            <collision-poly>
+                                <point x="0.0276498" y="0.104348" />
+                                <point x="0.5" y="0.0130435" />
+                                <point x="0.97235" y="0.104348" />
+                                <point x="0.989631" y="0.5" />
+                                <point x="0.97235" y="0.895652" />
+                                <point x="0.5" y="0.986957" />
+                                <point x="0.0276498" y="0.895652" />
+                                <point x="0.0103687" y="0.5" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Btn_TutupKeluar" sid="777509471337843">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="991816469703300" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\HYPE 7 AMD X8-1\OneDrive\Documents\App Fotosintesis\output\Gemini_Generated_Image.png">
+                            <collision-poly>
+                                <point x="0.151786" y="0.1475" />
+                                <point x="0.5" y="0.0025" />
+                                <point x="0.84949" y="0.14625" />
+                                <point x="0.997449" y="0.5" />
+                                <point x="0.84949" y="0.85375" />
+                                <point x="0.5" y="0.9975" />
+                                <point x="0.15051" y="0.85375" />
+                                <point x="0.00255102" y="0.5" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Btn_MenuGameOver" sid="168652062267882">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="756601637865057" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.508772" original-source="C:\Users\HYPE 7 AMD X8-1\OneDrive\Documents\App Fotosintesis\output\Gemini_Generated_Image.png">
+                            <collision-poly>
+                                <point x="0.0204447" y="0.127379" />
+                                <point x="0.498339" y="0.0411751" />
+                                <point x="0.976233" y="0.127379" />
+                                <point x="0.991055" y="0.500154" />
+                                <point x="0.976744" y="0.875258" />
+                                <point x="0.498339" y="0.959133" />
+                                <point x="0.0199336" y="0.875258" />
+                                <point x="0.00562228" y="0.500154" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Btn_UlangiGameOver" sid="608112168523934">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="236021062355035" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\HYPE 7 AMD X8-1\OneDrive\Documents\App Fotosintesis\output\Gemini_Generated_Image.png">
+                            <collision-poly>
+                                <point x="0.0276498" y="0.104348" />
+                                <point x="0.5" y="0.0130435" />
+                                <point x="0.97235" y="0.104348" />
+                                <point x="0.989631" y="0.5" />
+                                <point x="0.97235" y="0.895652" />
+                                <point x="0.5" y="0.986957" />
+                                <point x="0.0276498" y="0.895652" />
+                                <point x="0.0103687" y="0.5" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Btn_MenuHasil" sid="820275960107028">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="513325927707729" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\HYPE 7 AMD X8-1\OneDrive\Documents\App Fotosintesis\output\Gemini_Generated_Image.png">
+                            <collision-poly>
+                                <point x="0.0205128" y="0.113793" />
+                                <point x="0.5" y="0.0244828" />
+                                <point x="0.979487" y="0.113793" />
+                                <point x="0.994359" y="0.5" />
+                                <point x="0.98" y="0.888621" />
+                                <point x="0.5" y="0.975517" />
+                                <point x="0.02" y="0.888621" />
+                                <point x="0.00564103" y="0.5" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Btn_LanjutHasil" sid="653691432320148">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="155512110537787" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\HYPE 7 AMD X8-1\OneDrive\Documents\App Fotosintesis\output\BUTON HIJAU.png">
+                            <collision-poly>
+                                <point x="0.0191638" y="0.144295" />
+                                <point x="0.5" y="0.00671141" />
+                                <point x="0.980836" y="0.144295" />
+                                <point x="0.998839" y="0.5" />
+                                <point x="0.977933" y="0.838926" />
+                                <point x="0.5" y="0.993289" />
+                                <point x="0.0220674" y="0.838926" />
+                                <point x="0.00116144" y="0.5" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Btn_LanjutPembahasan" sid="294884013537696">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="576656967039410" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\HYPE 7 AMD X8-1\OneDrive\Documents\App Fotosintesis\output\BUTON HIJAU.png">
+                            <collision-poly>
+                                <point x="0.0191638" y="0.144295" />
+                                <point x="0.5" y="0.00671141" />
+                                <point x="0.980836" y="0.144295" />
+                                <point x="0.998839" y="0.5" />
+                                <point x="0.977933" y="0.838926" />
+                                <point x="0.5" y="0.993289" />
+                                <point x="0.0220674" y="0.838926" />
+                                <point x="0.00116144" y="0.5" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Btn_TutupPopup2" sid="565164826561557">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="805021084931592" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\HYPE 7 AMD X8-1\OneDrive\Documents\App Fotosintesis\output\BUTON HIJAU.png">
+                            <collision-poly>
+                                <point x="0.0191638" y="0.144295" />
+                                <point x="0.5" y="0.00671141" />
+                                <point x="0.980836" y="0.144295" />
+                                <point x="0.998839" y="0.5" />
+                                <point x="0.977933" y="0.838926" />
+                                <point x="0.5" y="0.993289" />
+                                <point x="0.0220674" y="0.838926" />
+                                <point x="0.00116144" y="0.5" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Btn_HomeKuis" sid="541668433342862">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="647187683094341" speed="0">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="D:\@UNDERGROUND DEV\@edukasi-tanaman\assets\layout materi\26-11-2026_18-36-02_003_BG-ORIG.png">
+                            <collision-poly>
+                                <point x="0.148936" y="0.146597" />
+                                <point x="0.5" y="0.0026178" />
+                                <point x="0.851064" y="0.146597" />
+                                <point x="0.99734" y="0.5" />
+                                <point x="0.848404" y="0.850785" />
+                                <point x="0.5" y="0.997382" />
+                                <point x="0.151596" y="0.850785" />
+                                <point x="0.00265957" y="0.5" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Btn_OpsiA" sid="761612229266124">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="172935912651912" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="D:\@UNDERGROUND DEV\@edukasi-tanaman\assets\layout kuis\26-11-2026_23-08-21_003_BG-ORIG.png">
+                            <collision-poly>
+                                <point x="0.0340314" y="0.1" />
+                                <point x="0.5" y="0.00769231" />
+                                <point x="0.965969" y="0.1" />
+                                <point x="0.997382" y="0.5" />
+                                <point x="0.965969" y="0.9" />
+                                <point x="0.5" y="0.992308" />
+                                <point x="0.0340314" y="0.9" />
+                                <point x="0.0026178" y="0.5" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Btn_OpsiD" sid="721352993276711">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="647264579413699" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="D:\@UNDERGROUND DEV\@edukasi-tanaman\assets\layout kuis\26-11-2026_23-08-21_003_BG-ORIG.png">
+                            <collision-poly>
+                                <point x="0.0340314" y="0.1" />
+                                <point x="0.5" y="0.00769231" />
+                                <point x="0.965969" y="0.1" />
+                                <point x="0.997382" y="0.5" />
+                                <point x="0.965969" y="0.9" />
+                                <point x="0.5" y="0.992308" />
+                                <point x="0.0340314" y="0.9" />
+                                <point x="0.0026178" y="0.5" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Btn_OpsiC" sid="373181525268474">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="129211177914473" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="D:\@UNDERGROUND DEV\@edukasi-tanaman\assets\layout kuis\26-11-2026_23-08-21_003_BG-ORIG.png">
+                            <collision-poly>
+                                <point x="0.0340314" y="0.1" />
+                                <point x="0.5" y="0.00769231" />
+                                <point x="0.965969" y="0.1" />
+                                <point x="0.997382" y="0.5" />
+                                <point x="0.965969" y="0.9" />
+                                <point x="0.5" y="0.992308" />
+                                <point x="0.0340314" y="0.9" />
+                                <point x="0.0026178" y="0.5" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Btn_OpsiB" sid="509569319654290">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="536794139784019" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="D:\@UNDERGROUND DEV\@edukasi-tanaman\assets\layout kuis\26-11-2026_23-08-21_003_BG-ORIG.png">
+                            <collision-poly>
+                                <point x="0.0340314" y="0.1" />
+                                <point x="0.5" y="0.00769231" />
+                                <point x="0.965969" y="0.1" />
+                                <point x="0.997382" y="0.5" />
+                                <point x="0.965969" y="0.9" />
+                                <point x="0.5" y="0.992308" />
+                                <point x="0.0340314" y="0.9" />
+                                <point x="0.0026178" y="0.5" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+        </object-folder>
+        <object-folder name="Panel">
+            <object-type name="Panel_KontenMateri" sid="252978135651638">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="741226030805905" speed="0">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="D:\@UNDERGROUND DEV\@edukasi-tanaman\assets\layout materi\26-11-2026_18-36-02_002_BG-ORIG.png">
+                            <collision-poly>
+                                <point x="0.0342679" y="0.0650888" />
+                                <point x="0.96729" y="0.0621302" />
+                                <point x="0.97352" y="0.949704" />
+                                <point x="0.0264798" y="0.949704" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Panel_BannerJudul" sid="722100974479929">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="373839272922537" speed="0">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="D:\@UNDERGROUND DEV\@edukasi-tanaman\assets\layout materi\26-11-2026_18-36-02_001_BG-ORIG.png">
+                            <collision-poly>
+                                <point x="0.0759162" y="0.263636" />
+                                <point x="0.5" y="0.118182" />
+                                <point x="0.968586" y="0.109091" />
+                                <point x="0.965969" y="0.5" />
+                                <point x="0.934555" y="0.772727" />
+                                <point x="0.5" y="0.836364" />
+                                <point x="0.0418848" y="0.854545" />
+                                <point x="0.0314136" y="0.5" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Panel_Popup" sid="332116272316700">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="400186837793919" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\HYPE 7 AMD X8-1\OneDrive\Documents\App Fotosintesis\output\Gemini_Generated_Image_hx3byjhx3byjhx3b (4).png">
+                            <collision-poly>
+                                <point x="0.0442368" y="0.0695692" />
+                                <point x="0.5" y="0.00392434" />
+                                <point x="0.956289" y="0.0687383" />
+                                <point x="0.99734" y="0.5" />
+                                <point x="0.985235" y="0.976964" />
+                                <point x="0.5" y="0.996076" />
+                                <point x="0.0147649" y="0.976964" />
+                                <point x="0.00266029" y="0.5" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Hud_PilBintang" sid="947807963961834">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="103042547497120" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="D:\@UNDERGROUND DEV\@edukasi-tanaman\assets\layout pilih level\26-11-2026_21-23-27_010_BG-ORIG.png">
+                            <collision-poly>
+                                <point x="0.0447368" y="0.149123" />
+                                <point x="0.5" y="0" />
+                                <point x="0.955263" y="0.149123" />
+                                <point x="1" y="0.5" />
+                                <point x="0.955263" y="0.850877" />
+                                <point x="0.5" y="1" />
+                                <point x="0.0447368" y="0.850877" />
+                                <point x="0" y="0.5" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Panel_Popup_Keluar" sid="602787075788773">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="511001678013305" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\HYPE 7 AMD X8-1\OneDrive\Documents\App Fotosintesis\output\Gemini_Generated_Image_hx3byjhx3byjhx3b (4).png">
+                            <collision-poly>
+                                <point x="0.0442368" y="0.0695692" />
+                                <point x="0.5" y="0.00392434" />
+                                <point x="0.956289" y="0.0687383" />
+                                <point x="0.99734" y="0.5" />
+                                <point x="0.985235" y="0.976964" />
+                                <point x="0.5" y="0.996076" />
+                                <point x="0.0147649" y="0.976964" />
+                                <point x="0.00266029" y="0.5" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Panel_Popup_GO" sid="523840079883534">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="276637598213322" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\HYPE 7 AMD X8-1\OneDrive\Documents\App Fotosintesis\output\Gemini_Generated_Image_hx3byjhx3byjhx3b (4).png">
+                            <collision-poly>
+                                <point x="0.0442368" y="0.0695692" />
+                                <point x="0.5" y="0.00392434" />
+                                <point x="0.956289" y="0.0687383" />
+                                <point x="0.99734" y="0.5" />
+                                <point x="0.985235" y="0.976964" />
+                                <point x="0.5" y="0.996076" />
+                                <point x="0.0147649" y="0.976964" />
+                                <point x="0.00266029" y="0.5" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Panel_Popup_Hasil" sid="560233770656796">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="556292619245713" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\HYPE 7 AMD X8-1\OneDrive\Documents\App Fotosintesis\output\Gemini_Generated_Image_hx3byjhx3byjhx3b (4).png">
+                            <collision-poly>
+                                <point x="0.0442368" y="0.0695692" />
+                                <point x="0.5" y="0.00392434" />
+                                <point x="0.956289" y="0.0687383" />
+                                <point x="0.99734" y="0.5" />
+                                <point x="0.985235" y="0.976964" />
+                                <point x="0.5" y="0.996076" />
+                                <point x="0.0147649" y="0.976964" />
+                                <point x="0.00266029" y="0.5" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Panel_Popup_Bahas" sid="557519350265955">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="784826036972718" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\HYPE 7 AMD X8-1\OneDrive\Documents\App Fotosintesis\output\Gemini_Generated_Image_hx3byjhx3byjhx3b (4).png">
+                            <collision-poly>
+                                <point x="0.0442368" y="0.0695692" />
+                                <point x="0.5" y="0.00392434" />
+                                <point x="0.956289" y="0.0687383" />
+                                <point x="0.99734" y="0.5" />
+                                <point x="0.985235" y="0.976964" />
+                                <point x="0.5" y="0.996076" />
+                                <point x="0.0147649" y="0.976964" />
+                                <point x="0.00266029" y="0.5" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Panel_Kuis" sid="176460380101362">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="958256438902027" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="D:\@UNDERGROUND DEV\@edukasi-tanaman\assets\layout kuis\28-11-2026_16-25-19_001_BG-ORIG.png">
+                            <collision-poly>
+                                <point x="0.046623" y="0.0750875" />
+                                <point x="0.5" y="0.0102843" />
+                                <point x="0.9539" y="0.0742673" />
+                                <point x="0.994736" y="0.5" />
+                                <point x="0.982694" y="0.970849" />
+                                <point x="0.5" y="0.989716" />
+                                <point x="0.0173054" y="0.970849" />
+                                <point x="0.00526416" y="0.5" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Panel_PosSoal" sid="506031519076716">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="934556486133055" speed="0">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="D:\@UNDERGROUND DEV\@edukasi-tanaman\assets\layout materi\26-11-2026_18-36-02_001_BG-ORIG.png">
+                            <collision-poly>
+                                <point x="0.0759162" y="0.263636" />
+                                <point x="0.5" y="0.118182" />
+                                <point x="0.968586" y="0.109091" />
+                                <point x="0.965969" y="0.5" />
+                                <point x="0.934555" y="0.772727" />
+                                <point x="0.5" y="0.836364" />
+                                <point x="0.0418848" y="0.854545" />
+                                <point x="0.0314136" y="0.5" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Hud_PilSkor" sid="223294677984127">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="797787936286977" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="D:\@UNDERGROUND DEV\@edukasi-tanaman\assets\layout kuis\26-11-2026_23-08-21_005_BG-ORIG.png">
+                            <collision-poly>
+                                <point x="0.0447368" y="0.134921" />
+                                <point x="0.5" y="0" />
+                                <point x="0.955263" y="0.134921" />
+                                <point x="1" y="0.5" />
+                                <point x="0.955263" y="0.865079" />
+                                <point x="0.5" y="1" />
+                                <point x="0.0447368" y="0.865079" />
+                                <point x="0" y="0.5" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Logo_JudulGame" sid="538502374807395">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="880467690452041" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\HYPE 7 AMD X8-1\OneDrive\Documents\App Fotosintesis\output\Gemini_Generated_Image_hx3byjhx3byjhx3b (1).png">
+                            <collision-poly>
+                                <point x="0.156941" y="0.26802" />
+                                <point x="0.499244" y="0.0825801" />
+                                <point x="0.844939" y="0.262293" />
+                                <point x="0.915775" y="0.5" />
+                                <point x="0.880993" y="0.798566" />
+                                <point x="0.499244" y="0.994746" />
+                                <point x="0.135309" y="0.768495" />
+                                <point x="0.0882266" y="0.5" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Logo_JudulGame2" sid="319499239272364">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="633877576073129" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="D:\@UNDERGROUND DEV\@edukasi-tanaman\assets\layout splash\27-11-2026_16-04-00_002_BG-ORIG.png">
+                            <collision-poly>
+                                <point x="0.158737" y="0.270849" />
+                                <point x="0.499248" y="0.0876706" />
+                                <point x="0.843133" y="0.265192" />
+                                <point x="0.913598" y="0.5" />
+                                <point x="0.878998" y="0.794925" />
+                                <point x="0.499248" y="0.988712" />
+                                <point x="0.137218" y="0.765221" />
+                                <point x="0.0903825" y="0.5" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Hud_BarFill" sid="901056452077988">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="265998646371694" speed="5">
+                        <frame duration="1" hotspotX="0" hotspotY="0.5" original-source="D:\@UNDERGROUND DEV\@edukasi-tanaman\assets\layout splash\27-11-2026_16-04-00_001_BG-ORIG.png">
+                            <collision-poly>
+                                <point x="0.0131579" y="0.104167" />
+                                <point x="0.5" y="0" />
+                                <point x="0.986842" y="0.104167" />
+                                <point x="1" y="0.5" />
+                                <point x="0.986842" y="0.895833" />
+                                <point x="0.5" y="1" />
+                                <point x="0.0131579" y="0.895833" />
+                                <point x="0" y="0.5" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Hud_BarFrame" sid="343151894899625">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="611651747438857" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="D:\@UNDERGROUND DEV\@edukasi-tanaman\assets\layout splash\27-11-2026_16-04-00_003_BG-ORIG.png">
+                            <collision-poly>
+                                <point x="0.0131579" y="0.0806452" />
+                                <point x="0.5" y="0" />
+                                <point x="0.986842" y="0.0806452" />
+                                <point x="1" y="0.5" />
+                                <point x="0.986842" y="0.919355" />
+                                <point x="0.5" y="1" />
+                                <point x="0.0131579" y="0.919355" />
+                                <point x="0" y="0.5" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+        </object-folder>
+        <object-folder name="Teks">
+            <object-type name="Txt_BtnMateri" sid="559612744268662">
+                <plugin id="Text" />
+            </object-type>
+            <object-type name="Txt_LabelSfx" sid="771852232923991">
+                <plugin id="Text" />
+            </object-type>
+            <object-type name="Txt_LabelMusik" sid="802598063326122">
+                <plugin id="Text" />
+            </object-type>
+            <object-type name="Txt_BtnTutupPopup" sid="281780525298106">
+                <plugin id="Text" />
+            </object-type>
+            <object-type name="Txt_IsiMateri" sid="213596839995314">
+                <plugin id="Text" />
+            </object-type>
+            <object-type name="Txt_BtnPetunjuk" sid="512635673432597">
+                <plugin id="Text" />
+            </object-type>
+            <object-type name="Txt_JudulPengaturan" sid="256370735423352">
+                <plugin id="Text" />
+            </object-type>
+            <object-type name="Txt_JudulMateri" sid="217832300406272">
+                <plugin id="Text" />
+            </object-type>
+            <object-type name="Txt_BtnTentang" sid="511132436617697">
+                <plugin id="Text" />
+            </object-type>
+            <object-type name="Txt_Tab1" sid="586133725818475">
+                <plugin id="Text" />
+            </object-type>
+            <object-type name="Txt_SubJudulMateri" sid="798182199548899">
+                <plugin id="Text" />
+            </object-type>
+            <object-type name="Txt_Tab2" sid="122789258564226">
+                <plugin id="Text" />
+            </object-type>
+            <object-type name="Txt_BtnMulai" sid="967783599083781">
+                <plugin id="Text" />
+            </object-type>
+            <object-type name="Txt_Tab4" sid="945157257047920">
+                <plugin id="Text" />
+            </object-type>
+            <object-type name="Txt_BtnPengaturan" sid="982150810959135">
+                <plugin id="Text" />
+            </object-type>
+            <object-type name="Txt_Tab3" sid="793526803040946">
+                <plugin id="Text" />
+            </object-type>
+            <object-type name="Txt_Tab5" sid="297422737036840">
+                <plugin id="Text" />
+            </object-type>
+            <object-type name="Txt_BtnOkeTerkunci" sid="942904378098713">
+                <plugin id="Text" />
+            </object-type>
+            <object-type name="Txt_LabelLevel1" sid="336324741195351">
+                <plugin id="Text" />
+            </object-type>
+            <object-type name="Txt_LabelLevel2" sid="460937833660591">
+                <plugin id="Text" />
+            </object-type>
+            <object-type name="Txt_JudulTerkunci" sid="582158277301569">
+                <plugin id="Text" />
+            </object-type>
+            <object-type name="Txt_PesanTerkunci" sid="899883711847141">
+                <plugin id="Text" />
+            </object-type>
+            <object-type name="Txt_LabelLevel3" sid="653809112898370">
+                <plugin id="Text" />
+            </object-type>
+            <object-type name="Txt_TotalBintang" sid="175675866004184">
+                <plugin id="Text" />
+            </object-type>
+            <object-type name="Txt_JudulHalaman" sid="692056001142943">
+                <plugin id="Text" />
+            </object-type>
+            <object-type name="Txt_HeaderPembahasan" sid="787332880645523">
+                <plugin id="Text" />
+            </object-type>
+            <object-type name="Txt_BtnBatalKeluar" sid="291500703444327">
+                <plugin id="Text" />
+            </object-type>
+            <object-type name="Txt_PesanGO" sid="372014056813240">
+                <plugin id="Text" />
+            </object-type>
+            <object-type name="Txt_BtnMenuGO" sid="631871792253911">
+                <plugin id="Text" />
+            </object-type>
+            <object-type name="Txt_BtnLanjutHasil" sid="518178090364798">
+                <plugin id="Text" />
+            </object-type>
+            <object-type name="Txt_BtnUlangiGO" sid="346545795126179">
+                <plugin id="Text" />
+            </object-type>
+            <object-type name="Txt_JudulKeluar" sid="668956002092545">
+                <plugin id="Text" />
+            </object-type>
+            <object-type name="Txt_RincianHasil" sid="631894067846374">
+                <plugin id="Text" />
+            </object-type>
+            <object-type name="Txt_BtnYaKeluar" sid="474715050528917">
+                <plugin id="Text" />
+            </object-type>
+            <object-type name="Txt_OpsiD" sid="862953616601976">
+                <plugin id="Text" />
+            </object-type>
+            <object-type name="Txt_OpsiC" sid="968156123812666">
+                <plugin id="Text" />
+            </object-type>
+            <object-type name="Txt_OpsiA" sid="161086041928543">
+                <plugin id="Text" />
+            </object-type>
+            <object-type name="Txt_JudulGO" sid="921226993522504">
+                <plugin id="Text" />
+            </object-type>
+            <object-type name="Txt_JudulHasil" sid="257161020804216">
+                <plugin id="Text" />
+            </object-type>
+            <object-type name="Txt_Skor" sid="530283293460017">
+                <plugin id="Text" />
+            </object-type>
+            <object-type name="Txt_PosSoal" sid="356935161425966">
+                <plugin id="Text" />
+            </object-type>
+            <object-type name="Txt_OpsiB" sid="590176067716579">
+                <plugin id="Text" />
+            </object-type>
+            <object-type name="Txt_BtnMenuHasil" sid="926008844940743">
+                <plugin id="Text" />
+            </object-type>
+            <object-type name="Txt_Pembahasan" sid="746980515933066">
+                <plugin id="Text" />
+            </object-type>
+            <object-type name="Txt_Soal" sid="540050235943139">
+                <plugin id="Text" />
+            </object-type>
+            <object-type name="Txt_BtnLanjutBahas" sid="534507378868163">
+                <plugin id="Text" />
+            </object-type>
+            <object-type name="Txt_PesanKeluar" sid="797073855968233">
+                <plugin id="Text" />
+            </object-type>
+            <object-type name="Txt_Memuat" sid="419714172769392">
+                <plugin id="Text" />
+            </object-type>
+        </object-folder>
+        <object-folder name="Pendukung">
+            <object-type name="Char_Petualang" sid="485100002503532">
+                <plugin id="Sprite" />
+                <behaviors>
+                    <behavior-type name="Sine" sid="911037733668724">
+                        <behavior id="Sin" />
+                    </behavior-type>
+                </behaviors>
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Diam" pingpong="0" repeatcount="1" repeatto="0" sid="530230103420557" speed="0">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="D:\@UNDERGROUND DEV\@edukasi-tanaman\assets\layout kuis\28-11-2026_16-50-44_001_BG-ORIG.png">
+                            <collision-poly>
+                                <point x="0.148538" y="0.0786958" />
+                                <point x="0.5" y="0.0142339" />
+                                <point x="0.778746" y="0.117373" />
+                                <point x="0.653224" y="0.5" />
+                                <point x="0.640239" y="0.808956" />
+                                <point x="0.5" y="0.967348" />
+                                <point x="0.198747" y="0.894599" />
+                                <point x="0.0671651" y="0.5" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                    <animation framecount="1" loop="1" name="Jalan" pingpong="0" repeatcount="1" repeatto="0" sid="405094207611169" speed="6">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="D:\@UNDERGROUND DEV\@edukasi-tanaman\assets\layout kuis\28-11-2026_18-51-12_002_BG-ORIG.png">
+                            <collision-poly>
+                                <point x="0.170833" y="0.10733" />
+                                <point x="0.5" y="0.0078534" />
+                                <point x="0.8375" y="0.102094" />
+                                <point x="0.825" y="0.5" />
+                                <point x="0.895833" y="0.934555" />
+                                <point x="0.5" y="0.814136" />
+                                <point x="0.145833" y="0.908377" />
+                                <point x="0.0833333" y="0.5" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Img_IlustrasiMateri" sid="658272077327868">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="5" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="833629272315447" speed="0">
+                        <frame duration="0" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\upgra\OneDrive\Documents\Asset\Gemini_Generated_Image_4rdswx4rdswx4rds (4).jpg" />
+                        <frame duration="0" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\upgra\OneDrive\Documents\Asset\Gemini_Generated_Image_4rdswx4rdswx4rds (5).jpg" />
+                        <frame duration="0" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\upgra\OneDrive\Documents\Asset\Gemini_Generated_Image_4rdswx4rdswx4rds (6).jpg" />
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\upgra\OneDrive\Documents\Asset\Gemini_Generated_Image_4rdswx4rdswx4rds (7).jpg" />
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\upgra\OneDrive\Documents\Asset\Gemini_Generated_Image_4rdswx4rdswx4rds (8).jpg" />
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Hud_Bintang_L1" sid="405581446455281">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="4" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="858441130457232" speed="0">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="D:\@UNDERGROUND DEV\@edukasi-tanaman\assets\layout pilih level\26-11-2026_21-23-26_006_BG-ORIG.png">
+                            <collision-poly>
+                                <point x="0.1" y="0.301587" />
+                                <point x="0.5" y="0" />
+                                <point x="0.897368" y="0.309524" />
+                                <point x="0.976316" y="0.5" />
+                                <point x="0.942105" y="0.825397" />
+                                <point x="0.5" y="0.857143" />
+                                <point x="0.0605263" y="0.81746" />
+                                <point x="0.0210526" y="0.5" />
+                            </collision-poly>
+                        </frame>
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="D:\@UNDERGROUND DEV\@edukasi-tanaman\assets\layout pilih level\26-11-2026_21-23-26_005_BG-ORIG.png">
+                            <collision-poly>
+                                <point x="0.0921053" y="0.307018" />
+                                <point x="0.5" y="0" />
+                                <point x="0.907895" y="0.307018" />
+                                <point x="0.976316" y="0.5" />
+                                <point x="0.939474" y="0.798246" />
+                                <point x="0.5" y="0.859649" />
+                                <point x="0.0605263" y="0.798246" />
+                                <point x="0.0236842" y="0.5" />
+                            </collision-poly>
+                        </frame>
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="D:\@UNDERGROUND DEV\@edukasi-tanaman\assets\layout pilih level\26-11-2026_21-23-26_004_BG-ORIG.png">
+                            <collision-poly>
+                                <point x="0.0947368" y="0.290323" />
+                                <point x="0.5" y="0" />
+                                <point x="0.905263" y="0.290323" />
+                                <point x="0.976316" y="0.5" />
+                                <point x="0.942105" y="0.822581" />
+                                <point x="0.5" y="0.862903" />
+                                <point x="0.0578947" y="0.822581" />
+                                <point x="0.0236842" y="0.5" />
+                            </collision-poly>
+                        </frame>
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="D:\@UNDERGROUND DEV\@edukasi-tanaman\assets\layout pilih level\26-11-2026_21-23-27_007_BG-ORIG.png">
+                            <collision-poly>
+                                <point x="0.0921053" y="0.291667" />
+                                <point x="0.5" y="0" />
+                                <point x="0.907895" y="0.291667" />
+                                <point x="0.978947" y="0.5" />
+                                <point x="0.944737" y="0.825" />
+                                <point x="0.5" y="0.875" />
+                                <point x="0.0552632" y="0.825" />
+                                <point x="0.0210526" y="0.5" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Hud_Bintang_L2" sid="874773194229815">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="4" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="243338320229200" speed="0">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="D:\@UNDERGROUND DEV\@edukasi-tanaman\assets\layout pilih level\26-11-2026_21-23-26_006_BG-ORIG.png">
+                            <collision-poly>
+                                <point x="0.1" y="0.301587" />
+                                <point x="0.5" y="0" />
+                                <point x="0.897368" y="0.309524" />
+                                <point x="0.976316" y="0.5" />
+                                <point x="0.942105" y="0.825397" />
+                                <point x="0.5" y="0.857143" />
+                                <point x="0.0605263" y="0.81746" />
+                                <point x="0.0210526" y="0.5" />
+                            </collision-poly>
+                        </frame>
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="D:\@UNDERGROUND DEV\@edukasi-tanaman\assets\layout pilih level\26-11-2026_21-23-26_005_BG-ORIG.png">
+                            <collision-poly>
+                                <point x="0.0921053" y="0.307018" />
+                                <point x="0.5" y="0" />
+                                <point x="0.907895" y="0.307018" />
+                                <point x="0.976316" y="0.5" />
+                                <point x="0.939474" y="0.798246" />
+                                <point x="0.5" y="0.859649" />
+                                <point x="0.0605263" y="0.798246" />
+                                <point x="0.0236842" y="0.5" />
+                            </collision-poly>
+                        </frame>
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="D:\@UNDERGROUND DEV\@edukasi-tanaman\assets\layout pilih level\26-11-2026_21-23-26_004_BG-ORIG.png">
+                            <collision-poly>
+                                <point x="0.0947368" y="0.290323" />
+                                <point x="0.5" y="0" />
+                                <point x="0.905263" y="0.290323" />
+                                <point x="0.976316" y="0.5" />
+                                <point x="0.942105" y="0.822581" />
+                                <point x="0.5" y="0.862903" />
+                                <point x="0.0578947" y="0.822581" />
+                                <point x="0.0236842" y="0.5" />
+                            </collision-poly>
+                        </frame>
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="D:\@UNDERGROUND DEV\@edukasi-tanaman\assets\layout pilih level\26-11-2026_21-23-27_007_BG-ORIG.png">
+                            <collision-poly>
+                                <point x="0.0921053" y="0.291667" />
+                                <point x="0.5" y="0" />
+                                <point x="0.907895" y="0.291667" />
+                                <point x="0.978947" y="0.5" />
+                                <point x="0.944737" y="0.825" />
+                                <point x="0.5" y="0.875" />
+                                <point x="0.0552632" y="0.825" />
+                                <point x="0.0210526" y="0.5" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Hud_Bintang_L3" sid="623703311924966">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="4" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="291929397525496" speed="0">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="D:\@UNDERGROUND DEV\@edukasi-tanaman\assets\layout pilih level\26-11-2026_21-23-26_006_BG-ORIG.png">
+                            <collision-poly>
+                                <point x="0.1" y="0.301587" />
+                                <point x="0.5" y="0" />
+                                <point x="0.897368" y="0.309524" />
+                                <point x="0.976316" y="0.5" />
+                                <point x="0.942105" y="0.825397" />
+                                <point x="0.5" y="0.857143" />
+                                <point x="0.0605263" y="0.81746" />
+                                <point x="0.0210526" y="0.5" />
+                            </collision-poly>
+                        </frame>
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="D:\@UNDERGROUND DEV\@edukasi-tanaman\assets\layout pilih level\26-11-2026_21-23-26_005_BG-ORIG.png">
+                            <collision-poly>
+                                <point x="0.0921053" y="0.307018" />
+                                <point x="0.5" y="0" />
+                                <point x="0.907895" y="0.307018" />
+                                <point x="0.976316" y="0.5" />
+                                <point x="0.939474" y="0.798246" />
+                                <point x="0.5" y="0.859649" />
+                                <point x="0.0605263" y="0.798246" />
+                                <point x="0.0236842" y="0.5" />
+                            </collision-poly>
+                        </frame>
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="D:\@UNDERGROUND DEV\@edukasi-tanaman\assets\layout pilih level\26-11-2026_21-23-26_004_BG-ORIG.png">
+                            <collision-poly>
+                                <point x="0.0947368" y="0.290323" />
+                                <point x="0.5" y="0" />
+                                <point x="0.905263" y="0.290323" />
+                                <point x="0.976316" y="0.5" />
+                                <point x="0.942105" y="0.822581" />
+                                <point x="0.5" y="0.862903" />
+                                <point x="0.0578947" y="0.822581" />
+                                <point x="0.0236842" y="0.5" />
+                            </collision-poly>
+                        </frame>
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="D:\@UNDERGROUND DEV\@edukasi-tanaman\assets\layout pilih level\26-11-2026_21-23-27_007_BG-ORIG.png">
+                            <collision-poly>
+                                <point x="0.0921053" y="0.291667" />
+                                <point x="0.5" y="0" />
+                                <point x="0.907895" y="0.291667" />
+                                <point x="0.978947" y="0.5" />
+                                <point x="0.944737" y="0.825" />
+                                <point x="0.5" y="0.875" />
+                                <point x="0.0552632" y="0.825" />
+                                <point x="0.0210526" y="0.5" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Icon_Gembok_Popup" sid="646057616449824">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="424669889122153" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="D:\@UNDERGROUND DEV\@edukasi-tanaman\assets\layout pilih level\26-11-2026_21-23-27_008_BG-ORIG.png">
+                            <collision-poly>
+                                <point x="0.180272" y="0.138743" />
+                                <point x="0.5" y="0.0026178" />
+                                <point x="0.819728" y="0.138743" />
+                                <point x="0.996599" y="0.5" />
+                                <point x="0.931973" y="0.947644" />
+                                <point x="0.5" y="0.997382" />
+                                <point x="0.0510204" y="0.960733" />
+                                <point x="0.00680272" y="0.5" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Icon_Gembok_L3" sid="390353634622876">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="338976756293264" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="D:\@UNDERGROUND DEV\@edukasi-tanaman\assets\layout pilih level\26-11-2026_21-23-27_008_BG-ORIG.png">
+                            <collision-poly>
+                                <point x="0.180272" y="0.138743" />
+                                <point x="0.5" y="0.0026178" />
+                                <point x="0.819728" y="0.138743" />
+                                <point x="0.996599" y="0.5" />
+                                <point x="0.931973" y="0.947644" />
+                                <point x="0.5" y="0.997382" />
+                                <point x="0.0510204" y="0.960733" />
+                                <point x="0.00680272" y="0.5" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Icon_Gembok_L2" sid="755108378118127">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="232280613286498" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="D:\@UNDERGROUND DEV\@edukasi-tanaman\assets\layout pilih level\26-11-2026_21-23-27_008_BG-ORIG.png">
+                            <collision-poly>
+                                <point x="0.180272" y="0.138743" />
+                                <point x="0.5" y="0.0026178" />
+                                <point x="0.819728" y="0.138743" />
+                                <point x="0.996599" y="0.5" />
+                                <point x="0.931973" y="0.947644" />
+                                <point x="0.5" y="0.997382" />
+                                <point x="0.0510204" y="0.960733" />
+                                <point x="0.00680272" y="0.5" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Icon_Gembok_L1" sid="578422590395586">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="446781423386916" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="D:\@UNDERGROUND DEV\@edukasi-tanaman\assets\layout pilih level\26-11-2026_21-23-27_008_BG-ORIG.png">
+                            <collision-poly>
+                                <point x="0.180272" y="0.138743" />
+                                <point x="0.5" y="0.0026178" />
+                                <point x="0.819728" y="0.138743" />
+                                <point x="0.996599" y="0.5" />
+                                <point x="0.931973" y="0.947644" />
+                                <point x="0.5" y="0.997382" />
+                                <point x="0.0510204" y="0.960733" />
+                                <point x="0.00680272" y="0.5" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Icon_CharGameOver" sid="291517784373929">
+                <plugin id="Sprite" />
+                <behaviors>
+                    <behavior-type name="Sine" sid="576078633179337">
+                        <behavior id="Sin" />
+                    </behavior-type>
+                </behaviors>
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="593003508653906" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\HYPE 7 AMD X8-1\OneDrive\Documents\App Fotosintesis\output\Gemini_Generated_Image_hx3byjhx3byjhx3b (2).png">
+                            <collision-poly>
+                                <point x="0.148538" y="0.0786958" />
+                                <point x="0.5" y="0.0142339" />
+                                <point x="0.778746" y="0.117373" />
+                                <point x="0.653224" y="0.5" />
+                                <point x="0.640239" y="0.808956" />
+                                <point x="0.5" y="0.967348" />
+                                <point x="0.198747" y="0.894599" />
+                                <point x="0.0671651" y="0.5" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Hud_BintangHasil" sid="247046250136400">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="4" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="557949907106827" speed="0">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="D:\@UNDERGROUND DEV\@edukasi-tanaman\assets\layout pilih level\26-11-2026_21-23-26_006_BG-ORIG.png">
+                            <collision-poly>
+                                <point x="0.1" y="0.301587" />
+                                <point x="0.5" y="0" />
+                                <point x="0.897368" y="0.309524" />
+                                <point x="0.976316" y="0.5" />
+                                <point x="0.942105" y="0.825397" />
+                                <point x="0.5" y="0.857143" />
+                                <point x="0.0605263" y="0.81746" />
+                                <point x="0.0210526" y="0.5" />
+                            </collision-poly>
+                        </frame>
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="D:\@UNDERGROUND DEV\@edukasi-tanaman\assets\layout pilih level\26-11-2026_21-23-26_005_BG-ORIG.png">
+                            <collision-poly>
+                                <point x="0.0921053" y="0.307018" />
+                                <point x="0.5" y="0" />
+                                <point x="0.907895" y="0.307018" />
+                                <point x="0.976316" y="0.5" />
+                                <point x="0.939474" y="0.798246" />
+                                <point x="0.5" y="0.859649" />
+                                <point x="0.0605263" y="0.798246" />
+                                <point x="0.0236842" y="0.5" />
+                            </collision-poly>
+                        </frame>
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="D:\@UNDERGROUND DEV\@edukasi-tanaman\assets\layout pilih level\26-11-2026_21-23-26_004_BG-ORIG.png">
+                            <collision-poly>
+                                <point x="0.0947368" y="0.290323" />
+                                <point x="0.5" y="0" />
+                                <point x="0.905263" y="0.290323" />
+                                <point x="0.976316" y="0.5" />
+                                <point x="0.942105" y="0.822581" />
+                                <point x="0.5" y="0.862903" />
+                                <point x="0.0578947" y="0.822581" />
+                                <point x="0.0236842" y="0.5" />
+                            </collision-poly>
+                        </frame>
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="D:\@UNDERGROUND DEV\@edukasi-tanaman\assets\layout pilih level\26-11-2026_21-23-27_007_BG-ORIG.png">
+                            <collision-poly>
+                                <point x="0.0921053" y="0.291667" />
+                                <point x="0.5" y="0" />
+                                <point x="0.907895" y="0.291667" />
+                                <point x="0.978947" y="0.5" />
+                                <point x="0.944737" y="0.825" />
+                                <point x="0.5" y="0.875" />
+                                <point x="0.0552632" y="0.825" />
+                                <point x="0.0210526" y="0.5" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Img_IlustrasiPembahasan" sid="355523355336095">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="5" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="633914356347880" speed="0">
+                        <frame duration="0" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\upgra\OneDrive\Documents\Asset\Gemini_Generated_Image_4rdswx4rdswx4rds (4).jpg" />
+                        <frame duration="0" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\upgra\OneDrive\Documents\Asset\Gemini_Generated_Image_4rdswx4rdswx4rds (5).jpg" />
+                        <frame duration="0" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\upgra\OneDrive\Documents\Asset\Gemini_Generated_Image_4rdswx4rdswx4rds (6).jpg" />
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\upgra\OneDrive\Documents\Asset\Gemini_Generated_Image_4rdswx4rdswx4rds (7).jpg" />
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\upgra\OneDrive\Documents\Asset\Gemini_Generated_Image_4rdswx4rdswx4rds (8).jpg" />
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Img_IlustrasiSoal" sid="259083180894872">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="5" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="302746714832927" speed="0">
+                        <frame duration="0" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\upgra\OneDrive\Documents\Asset\Gemini_Generated_Image_4rdswx4rdswx4rds (4).jpg" />
+                        <frame duration="0" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\upgra\OneDrive\Documents\Asset\Gemini_Generated_Image_4rdswx4rdswx4rds (5).jpg" />
+                        <frame duration="0" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\upgra\OneDrive\Documents\Asset\Gemini_Generated_Image_4rdswx4rdswx4rds (6).jpg" />
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\upgra\OneDrive\Documents\Asset\Gemini_Generated_Image_4rdswx4rdswx4rds (7).jpg" />
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\upgra\OneDrive\Documents\Asset\Gemini_Generated_Image_4rdswx4rdswx4rds (8).jpg" />
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Hitbox_TargetPos" sid="882289225497053">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="832400433191406" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Hud_Nyawa_2" sid="646758562805480">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="2" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="249279212351470" speed="0">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="D:\@UNDERGROUND DEV\@edukasi-tanaman\assets\layout kuis\26-11-2026_23-08-21_004_BG-ORIG.png">
+                            <collision-poly>
+                                <point x="0.0842105" y="0.0888889" />
+                                <point x="0.5" y="0.138889" />
+                                <point x="0.915789" y="0.0888889" />
+                                <point x="0.968421" y="0.5" />
+                                <point x="0.786842" y="0.775" />
+                                <point x="0.5" y="1" />
+                                <point x="0.213158" y="0.775" />
+                                <point x="0.0342105" y="0.5" />
+                            </collision-poly>
+                        </frame>
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="D:\@UNDERGROUND DEV\@edukasi-tanaman\assets\layout kuis\26-11-2026_23-08-20_001_BG-ORIG.png">
+                            <collision-poly>
+                                <point x="0.0770925" y="0.0921053" />
+                                <point x="0.5" y="0.139474" />
+                                <point x="0.922907" y="0.0921053" />
+                                <point x="0.962555" y="0.5" />
+                                <point x="0.799559" y="0.760526" />
+                                <point x="0.5" y="1" />
+                                <point x="0.200441" y="0.760526" />
+                                <point x="0.0396476" y="0.5" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Hud_Nyawa_1" sid="848740002668286">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="2" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="775905760918525" speed="0">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="D:\@UNDERGROUND DEV\@edukasi-tanaman\assets\layout kuis\26-11-2026_23-08-21_004_BG-ORIG.png">
+                            <collision-poly>
+                                <point x="0.0842105" y="0.0888889" />
+                                <point x="0.5" y="0.138889" />
+                                <point x="0.915789" y="0.0888889" />
+                                <point x="0.968421" y="0.5" />
+                                <point x="0.786842" y="0.775" />
+                                <point x="0.5" y="1" />
+                                <point x="0.213158" y="0.775" />
+                                <point x="0.0342105" y="0.5" />
+                            </collision-poly>
+                        </frame>
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="D:\@UNDERGROUND DEV\@edukasi-tanaman\assets\layout kuis\26-11-2026_23-08-20_001_BG-ORIG.png">
+                            <collision-poly>
+                                <point x="0.0770925" y="0.0921053" />
+                                <point x="0.5" y="0.139474" />
+                                <point x="0.922907" y="0.0921053" />
+                                <point x="0.962555" y="0.5" />
+                                <point x="0.799559" y="0.760526" />
+                                <point x="0.5" y="1" />
+                                <point x="0.200441" y="0.760526" />
+                                <point x="0.0396476" y="0.5" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Hud_Nyawa_3" sid="692360935777426">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="2" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="512169266610325" speed="0">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="D:\@UNDERGROUND DEV\@edukasi-tanaman\assets\layout kuis\26-11-2026_23-08-21_004_BG-ORIG.png">
+                            <collision-poly>
+                                <point x="0.0842105" y="0.0888889" />
+                                <point x="0.5" y="0.138889" />
+                                <point x="0.915789" y="0.0888889" />
+                                <point x="0.968421" y="0.5" />
+                                <point x="0.786842" y="0.775" />
+                                <point x="0.5" y="1" />
+                                <point x="0.213158" y="0.775" />
+                                <point x="0.0342105" y="0.5" />
+                            </collision-poly>
+                        </frame>
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="D:\@UNDERGROUND DEV\@edukasi-tanaman\assets\layout kuis\26-11-2026_23-08-20_001_BG-ORIG.png">
+                            <collision-poly>
+                                <point x="0.0770925" y="0.0921053" />
+                                <point x="0.5" y="0.139474" />
+                                <point x="0.922907" y="0.0921053" />
+                                <point x="0.962555" y="0.5" />
+                                <point x="0.799559" y="0.760526" />
+                                <point x="0.5" y="1" />
+                                <point x="0.200441" y="0.760526" />
+                                <point x="0.0396476" y="0.5" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Icon_TunasSplash" sid="259882984508008">
+                <plugin id="Sprite" />
+                <behaviors>
+                    <behavior-type name="Sine" sid="835964600478591">
+                        <behavior id="Sin" />
+                    </behavior-type>
+                </behaviors>
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="267745749307513" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="D:\@UNDERGROUND DEV\@edukasi-tanaman\assets\layout splash\27-11-2026_16-04-00_004_BG-ORIG.png">
+                            <collision-poly>
+                                <point x="0.191983" y="0.239474" />
+                                <point x="0.5" y="0.0947368" />
+                                <point x="0.78692" y="0.265789" />
+                                <point x="0.974684" y="0.5" />
+                                <point x="0.867089" y="0.834211" />
+                                <point x="0.5" y="1" />
+                                <point x="0.137131" y="0.828947" />
+                                <point x="0.035865" y="0.5" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Char_PetualangMenyapa" sid="327344830346163">
+                <plugin id="Sprite" />
+                <behaviors>
+                    <behavior-type name="Sine" sid="365930271963435">
+                        <behavior id="Sin" />
+                    </behavior-type>
+                </behaviors>
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Diam" pingpong="0" repeatcount="1" repeatto="0" sid="770068523414906" speed="0">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\HYPE 7 AMD X8-1\OneDrive\Documents\App Fotosintesis\output\Gemini_Generated_Image_hx3byjhx3byjhx3b (2).png">
+                            <collision-poly>
+                                <point x="0.148538" y="0.0786958" />
+                                <point x="0.5" y="0.0142339" />
+                                <point x="0.778746" y="0.117373" />
+                                <point x="0.653224" y="0.5" />
+                                <point x="0.640239" y="0.808956" />
+                                <point x="0.5" y="0.967348" />
+                                <point x="0.198747" y="0.894599" />
+                                <point x="0.0671651" y="0.5" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                    <animation framecount="1" loop="1" name="Jalan" pingpong="0" repeatcount="1" repeatto="0" sid="899437740954165" speed="6">
+                        <frame duration="1" hotspotX="0.5" hotspotY="1" original-source="D:\@UNDERGROUND DEV\@edukasi-tanaman\assets\layout kuis\26-11-2026_23-08-21_002_BG-ORIG.png">
+                            <collision-poly>
+                                <point x="0.170833" y="0.10733" />
+                                <point x="0.5" y="0.0078534" />
+                                <point x="0.8375" y="0.102094" />
+                                <point x="0.825" y="0.5" />
+                                <point x="0.895833" y="0.934555" />
+                                <point x="0.5" y="0.814136" />
+                                <point x="0.145833" y="0.908377" />
+                                <point x="0.0833333" y="0.5" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+        </object-folder>
+    </object-folder>
+    <families />
+    <layout-folder>
+        <layout>L_MenuUtama.xml</layout>
+        <layout>L_Splash.xml</layout>
+        <layout>L_Materi.xml</layout>
+        <layout>L_PilihLevel.xml</layout>
+        <layout>L_Kuis.xml</layout>
+    </layout-folder>
+    <event-folder>
+        <event-sheet>ES_MenuUtama.xml</event-sheet>
+        <event-sheet>ES_Splash.xml</event-sheet>
+        <event-sheet>ES_Materi.xml</event-sheet>
+        <event-sheet>ES_PilihLevel.xml</event-sheet>
+        <event-sheet>ES_Kuis.xml</event-sheet>
+    </event-folder>
+    <global-instances>
+        <global-instance type="Touch" uid="41">
+            <properties>
+                <use-mouse-input>Yes</use-mouse-input>
+            </properties>
+        </global-instance>
+        <global-instance type="Audio" uid="42">
+            <properties>
+                <timescale-audio>Off</timescale-audio>
+                <saveload>All</saveload>
+                <play-in-background>No</play-in-background>
+                <positioned-audio></positioned-audio>
+                <panning-model>HRTF</panning-model>
+                <distance-model>Inverse</distance-model>
+                <listener-z-height>600</listener-z-height>
+                <reference-distance>600</reference-distance>
+                <maximum-distance>10000</maximum-distance>
+                <roll-off-factor>1</roll-off-factor>
+            </properties>
+        </global-instance>
+        <global-instance type="Function" uid="43" />
+        <global-instance type="LocalStorage" uid="70" />
+    </global-instances>
+    <sounds-folder>
+        <file name="bgm_kuis.m4a" />
+        <file name="bgm_kuis.ogg" />
+        <file name="bgm_materi.m4a" />
+        <file name="bgm_materi.ogg" />
+        <file name="sfx_benar.m4a" />
+        <file name="sfx_benar.ogg" />
+        <file name="sfx_salah.m4a" />
+        <file name="sfx_salah.ogg" />
+        <file name="sfx_kalah.m4a" />
+        <file name="sfx_kalah.ogg" />
+        <file name="sfx_menang.m4a" />
+        <file name="sfx_menang.ogg" />
+    </sounds-folder>
+    <music-folder />
+    <files-folder>
+        <file-folder name="Icons">
+            <file name="icon-16.png" />
+            <file name="icon-32.png" />
+            <file name="icon-114.png" />
+            <file name="icon-128.png" />
+            <file name="icon-256.png" />
+            <file name="loading-logo.png" />
+        </file-folder>
+    </files-folder>
+</c2project>

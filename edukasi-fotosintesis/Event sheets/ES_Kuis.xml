@@ -1,0 +1,2231 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<c2eventsheet>
+    <!--All the 'name' attributes are ignored by Construct 2 - they are there for readability only.-->
+    <name>ES_Kuis</name>
+    <events>
+        <variable comment="Menyimpan sisa nyawa pemain pada level berjalan (3 turun ke 0)." constant="0" name="Kuis_Nyawa" sid="337449592492866" static="0" type="number">3</variable>
+        <variable comment="Menyimpan nomor urut soal aktif (1 sampai 10)." constant="0" name="Kuis_NoSoal" sid="594247638445522" static="0" type="number">1</variable>
+        <variable comment='Mengatur fase gameplay (&quot;Jalan&quot; saat karakter berjalan, &quot;Jawab&quot; saat panel soal terbuka).' constant="0" name="Kuis_StatusFase" sid="383622741732226" static="0" type="text">Jalan</variable>
+        <variable comment='Menyimpan huruf kunci jawaban benar (&quot;A&quot;, &quot;B&quot;, &quot;C&quot;, atau &quot;D&quot;) untuk soal aktif.' constant="0" name="Kuis_KunciJawaban" sid="650535668378719" static="0" type="text">A</variable>
+        <variable comment="Menyimpan kalimat pembahasan untuk ditampilkan pada Popup_Pembahasan." constant="0" name="Kuis_TeksPembahasan" sid="506316127422999" static="0" type="text"></variable>
+        <event-block sid="136433730906881">
+            <conditions>
+                <condition id="-2" name="On start of layout" sid="945624915325741" type="System" />
+            </conditions>
+            <actions>
+                <action id="-9" name="Set value" sid="426178349437218" type="System">
+                    <param id="0" name="Variable">DB_Skor</param>
+                    <param id="1" name="Value">0</param>
+                </action>
+                <action id="-9" name="Set value" sid="721000956278772" type="System">
+                    <param id="0" name="Variable">Kuis_Nyawa</param>
+                    <param id="1" name="Value">3</param>
+                </action>
+                <action id="-9" name="Set value" sid="949758826552539" type="System">
+                    <param id="0" name="Variable">Kuis_StatusFase</param>
+                    <param id="1" name="Value">&quot;Jalan&quot;</param>
+                </action>
+                <action id="-9" name="Set value" sid="407991152770368" type="System">
+                    <param id="0" name="Variable">Kuis_NoSoal</param>
+                    <param id="1" name="Value">1</param>
+                </action>
+                <action id="-4" name="Set layer visible" sid="229824348086918" type="System">
+                    <param id="0" name="Layer">&quot;Popup_Keluar&quot;</param>
+                    <param id="1" name="Visibility">0</param>
+                </action>
+                <action id="-4" name="Set layer visible" sid="614633912839416" type="System">
+                    <param id="0" name="Layer">&quot;Popup_GameOver&quot;</param>
+                    <param id="1" name="Visibility">0</param>
+                </action>
+                <action id="-4" name="Set layer visible" sid="728303067106386" type="System">
+                    <param id="0" name="Layer">&quot;Popup_HasilLevel&quot;</param>
+                    <param id="1" name="Visibility">0</param>
+                </action>
+                <action id="-4" name="Set layer visible" sid="142004234085277" type="System">
+                    <param id="0" name="Layer">&quot;Popup_Pembahasan&quot;</param>
+                    <param id="1" name="Visibility">0</param>
+                </action>
+                <action id="-4" name="Set layer visible" sid="790979195643097" type="System">
+                    <param id="0" name="Layer">&quot;UI_Kuis&quot;</param>
+                    <param id="1" name="Visibility">0</param>
+                </action>
+                <action id="0" name="Set text" sid="247366748394624" type="Txt_Skor">
+                    <param id="0" name="Text">&quot;Skor : &quot; &amp; DB_Skor</param>
+                </action>
+                <action id="0" name="Set text" sid="668451782628500" type="Txt_TotalBintang">
+                    <param id="0" name="Text">(DB_BintangLevel1 + DB_BintangLevel2 + DB_BintangLevel3) &amp; &quot; / 9&quot;</param>
+                </action>
+                <action id="0" name="Call function" sid="327136761207336" type="Function">
+                    <param id="0" name="Name">&quot;UpdateHudNyawa&quot;</param>
+                    <param id="1" name="Parameter {n}"></param>
+                </action>
+                <action id="-3" name="Set position" sid="643509584074988" type="Char_Petualang">
+                    <param id="0" name="X">140</param>
+                    <param id="1" name="Y">500</param>
+                </action>
+                <action id="4" name="Set animation" sid="191740435918115" type="Char_Petualang">
+                    <param id="0" name="Animation">&quot;Jalan&quot;</param>
+                    <param id="1" name="From">1</param>
+                </action>
+                <action id="6" name="Set speed" sid="462311418220951" type="Char_Petualang">
+                    <param id="0" name="Speed">6</param>
+                </action>
+            </actions>
+            <sub-events>
+                <event-block sid="554095450598329">
+                    <conditions>
+                        <condition id="-14" name="Compare variable" sid="177703105604429" type="System">
+                            <param id="0" name="Variable">DB_LevelDipilih</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">1</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="0" name="Set text" sid="748760724725995" type="Txt_PosSoal">
+                            <param id="0" name="Text">&quot;Level 1&quot; &amp; newline &amp; &quot;Bagian Tumbuhan&quot;</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="954000301328898">
+                    <conditions>
+                        <condition id="-14" name="Compare variable" sid="741856400870341" type="System">
+                            <param id="0" name="Variable">DB_LevelDipilih</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">2</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="0" name="Set text" sid="707450332769451" type="Txt_PosSoal">
+                            <param id="0" name="Text">&quot;Level 2&quot; &amp; newline &amp; &quot;Bahan &amp; Proses&quot;</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="680799031545740">
+                    <conditions>
+                        <condition id="-14" name="Compare variable" sid="362310491881112" type="System">
+                            <param id="0" name="Variable">DB_LevelDipilih</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">3</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="0" name="Set text" sid="652210327255691" type="Txt_PosSoal">
+                            <param id="0" name="Text">&quot;Level 3&quot; &amp; newline &amp; &quot;Hasil &amp; Manfaat&quot;</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="553275321606684">
+                    <conditions>
+                        <condition id="-14" name="Compare variable" sid="682837642009003" type="System">
+                            <param id="0" name="Variable">DB_MusikAktif</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">1</param>
+                        </condition>
+                    </conditions>
+                    <actions />
+                    <sub-events>
+                        <event-block sid="341902191441594">
+                            <conditions>
+                                <condition id="5" name="Is tag playing" sid="776347225482607" type="Audio">
+                                    <param id="0" name="Tag">&quot;bgm_kuis&quot;</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="6" name="Stop" sid="616951716571147" type="Audio">
+                                    <param id="0" name="Tag">&quot;bgm_menu&quot;</param>
+                                </action>
+                                <action id="0" name="Play" sid="268319604913607" type="Audio">
+                                    <param id="0" name="Audio file">bgm_kuis</param>
+                                    <param id="2" name="Loop">1</param>
+                                    <param id="3" name="Volume">0</param>
+                                    <param id="1" name="Tag (optional)">&quot;bgm_kuis&quot;</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                    </sub-events>
+                </event-block>
+                <event-block sid="606556812805936">
+                    <conditions>
+                        <condition id="-22" name="Else" sid="575823037256142" type="System" />
+                    </conditions>
+                    <actions>
+                        <action id="6" name="Stop" sid="292578915296840" type="Audio">
+                            <param id="0" name="Tag">&quot;bgm_kuis&quot;</param>
+                        </action>
+                    </actions>
+                </event-block>
+            </sub-events>
+        </event-block>
+        <event-block sid="840489096979392">
+            <conditions>
+                <condition id="-14" name="Compare variable" sid="878449200224485" type="System">
+                    <param id="0" name="Variable">Kuis_StatusFase</param>
+                    <param id="1" name="Comparison">0</param>
+                    <param id="2" name="Value">&quot;Jalan&quot;</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="-1" name="Set X" sid="417609108370946" type="Char_Petualang">
+                    <param id="0" name="X">Self.X + (260 * dt)</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="386668590942433">
+            <conditions>
+                <condition id="0" name="On collision with another object" sid="677116349207717" type="Char_Petualang">
+                    <param id="0" name="Object">Hitbox_TargetPos</param>
+                </condition>
+                <condition id="-14" name="Compare variable" sid="494356847322708" type="System">
+                    <param id="0" name="Variable">Kuis_StatusFase</param>
+                    <param id="1" name="Comparison">0</param>
+                    <param id="2" name="Value">&quot;Jalan&quot;</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="-9" name="Set value" sid="867264451967913" type="System">
+                    <param id="0" name="Variable">Kuis_StatusFase</param>
+                    <param id="1" name="Value">&quot;Jawab&quot;</param>
+                </action>
+                <action id="6" name="Set speed" sid="467280715721549" type="Char_Petualang">
+                    <param id="0" name="Speed">0</param>
+                </action>
+                <action id="4" name="Set animation" sid="955382472285460" type="Char_Petualang">
+                    <param id="0" name="Animation">&quot;Diam&quot;</param>
+                    <param id="1" name="From">1</param>
+                </action>
+                <action id="0" name="Call function" sid="799328421272047" type="Function">
+                    <param id="0" name="Name">&quot;MuatSoal&quot;</param>
+                    <param id="1" name="Parameter {n}"></param>
+                </action>
+                <action id="-16" name="Wait" sid="675518207277426" type="System">
+                    <param id="0" name="Seconds">0.3</param>
+                </action>
+                <action id="-4" name="Set layer visible" sid="371110092864308" type="System">
+                    <param id="0" name="Layer">&quot;UI_Kuis&quot;</param>
+                    <param id="1" name="Visibility">1</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="163989667718345">
+            <conditions>
+                <condition id="0" name="On function" sid="165130144674639" type="Function">
+                    <param id="0" name="Name">&quot;UpdateHudNyawa&quot;</param>
+                </condition>
+            </conditions>
+            <actions />
+            <sub-events>
+                <event-block sid="777924970226626">
+                    <conditions>
+                        <condition id="-14" name="Compare variable" sid="788396527222353" type="System">
+                            <param id="0" name="Variable">Kuis_Nyawa</param>
+                            <param id="1" name="Comparison">5</param>
+                            <param id="2" name="Value">1</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="5" name="Set frame" sid="410606368697614" type="Hud_Nyawa_1">
+                            <param id="0" name="Frame number">0</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="764122660613184">
+                    <conditions>
+                        <condition id="-22" name="Else" sid="843556674264185" type="System" />
+                    </conditions>
+                    <actions>
+                        <action id="5" name="Set frame" sid="412929204140536" type="Hud_Nyawa_1">
+                            <param id="0" name="Frame number">1</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="806112477183764">
+                    <conditions>
+                        <condition id="-14" name="Compare variable" sid="817316783734507" type="System">
+                            <param id="0" name="Variable">Kuis_Nyawa</param>
+                            <param id="1" name="Comparison">5</param>
+                            <param id="2" name="Value">2</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="5" name="Set frame" sid="961011803253213" type="Hud_Nyawa_2">
+                            <param id="0" name="Frame number">0</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="577635397056648">
+                    <conditions>
+                        <condition id="-22" name="Else" sid="336737726947910" type="System" />
+                    </conditions>
+                    <actions>
+                        <action id="5" name="Set frame" sid="578006878877304" type="Hud_Nyawa_2">
+                            <param id="0" name="Frame number">1</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="338397377007593">
+                    <conditions>
+                        <condition id="-14" name="Compare variable" sid="832079864065973" type="System">
+                            <param id="0" name="Variable">Kuis_Nyawa</param>
+                            <param id="1" name="Comparison">5</param>
+                            <param id="2" name="Value">3</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="5" name="Set frame" sid="124004058515981" type="Hud_Nyawa_3">
+                            <param id="0" name="Frame number">0</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="449502452110313">
+                    <conditions>
+                        <condition id="-22" name="Else" sid="296097214599093" type="System" />
+                    </conditions>
+                    <actions>
+                        <action id="5" name="Set frame" sid="399380637929107" type="Hud_Nyawa_3">
+                            <param id="0" name="Frame number">1</param>
+                        </action>
+                    </actions>
+                </event-block>
+            </sub-events>
+        </event-block>
+        <event-block sid="125176130808345">
+            <conditions>
+                <condition id="0" name="On function" sid="909789424549120" type="Function">
+                    <param id="0" name="Name">&quot;MuatSoal&quot;</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="5" name="Set frame" sid="333582642528443" type="Img_IlustrasiSoal">
+                    <param id="0" name="Frame number">((DB_LevelDipilih - 1) * 10) + (Kuis_NoSoal - 1)</param>
+                </action>
+                <action id="5" name="Set frame" sid="775487966316792" type="Img_IlustrasiPembahasan">
+                    <param id="0" name="Frame number">((DB_LevelDipilih - 1) * 10) + (Kuis_NoSoal - 1)</param>
+                </action>
+            </actions>
+            <sub-events>
+                <event-block sid="823598718706646">
+                    <conditions>
+                        <condition id="-14" name="Compare variable" sid="699254025554548" type="System">
+                            <param id="0" name="Variable">DB_LevelDipilih</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">1</param>
+                        </condition>
+                        <condition id="-14" name="Compare variable" sid="184903502951317" type="System">
+                            <param id="0" name="Variable">Kuis_NoSoal</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">1</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="0" name="Set text" sid="892643621243622" type="Txt_Soal">
+                            <param id="0" name="Text">&quot;1. Bagian tumbuhan yang berfungsi menyerap air dan zat hara dari dalam tanah adalah...&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="520660299071736" type="Txt_OpsiA">
+                            <param id="0" name="Text">&quot;A. Akar&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="687857838943981" type="Txt_OpsiB">
+                            <param id="0" name="Text">&quot;B. Batang&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="493310068791828" type="Txt_OpsiC">
+                            <param id="0" name="Text">&quot;C. Daun&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="704973264061370" type="Txt_OpsiD">
+                            <param id="0" name="Text">&quot;D. Bunga&quot;</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="620286029073576" type="System">
+                            <param id="0" name="Variable">Kuis_KunciJawaban</param>
+                            <param id="1" name="Value">&quot;A&quot;</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="660745926395217" type="System">
+                            <param id="0" name="Variable">Kuis_TeksPembahasan</param>
+                            <param id="1" name="Value">&quot;Akar berfungsi menyerap air dan mineral dari tanah serta memperkokoh berdirinya tumbuhan.&quot;</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="872368271295426">
+                    <conditions>
+                        <condition id="-14" name="Compare variable" sid="901787256325235" type="System">
+                            <param id="0" name="Variable">DB_LevelDipilih</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">1</param>
+                        </condition>
+                        <condition id="-14" name="Compare variable" sid="601326509350530" type="System">
+                            <param id="0" name="Variable">Kuis_NoSoal</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">2</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="0" name="Set text" sid="121890037376888" type="Txt_Soal">
+                            <param id="0" name="Text">&quot;1. Bagian tumbuhan yang berfungsi menyerap air dan zat hara dari dalam tanah adalah...&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="744737007178484" type="Txt_OpsiA">
+                            <param id="0" name="Text">&quot;A. Akar&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="691200730249205" type="Txt_OpsiB">
+                            <param id="0" name="Text">&quot;B. Batang&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="100085062143936" type="Txt_OpsiC">
+                            <param id="0" name="Text">&quot;C. Daun&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="416660343425197" type="Txt_OpsiD">
+                            <param id="0" name="Text">&quot;D. Bunga&quot;</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="807865464120128" type="System">
+                            <param id="0" name="Variable">Kuis_KunciJawaban</param>
+                            <param id="1" name="Value">&quot;A&quot;</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="566784516751021" type="System">
+                            <param id="0" name="Variable">Kuis_TeksPembahasan</param>
+                            <param id="1" name="Value">&quot;Akar berfungsi menyerap air dan mineral dari tanah serta memperkokoh berdirinya tumbuhan.&quot;</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="518479704530607">
+                    <conditions>
+                        <condition id="-14" name="Compare variable" sid="755680192780914" type="System">
+                            <param id="0" name="Variable">DB_LevelDipilih</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">1</param>
+                        </condition>
+                        <condition id="-14" name="Compare variable" sid="529316620880055" type="System">
+                            <param id="0" name="Variable">Kuis_NoSoal</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">3</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="0" name="Set text" sid="923427269761582" type="Txt_Soal">
+                            <param id="0" name="Text">&quot;1. Bagian tumbuhan yang berfungsi menyerap air dan zat hara dari dalam tanah adalah...&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="722842872765640" type="Txt_OpsiA">
+                            <param id="0" name="Text">&quot;A. Akar&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="818401647842223" type="Txt_OpsiB">
+                            <param id="0" name="Text">&quot;B. Batang&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="970094895731820" type="Txt_OpsiC">
+                            <param id="0" name="Text">&quot;C. Daun&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="802681288301336" type="Txt_OpsiD">
+                            <param id="0" name="Text">&quot;D. Bunga&quot;</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="497757758227226" type="System">
+                            <param id="0" name="Variable">Kuis_KunciJawaban</param>
+                            <param id="1" name="Value">&quot;A&quot;</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="889800398769411" type="System">
+                            <param id="0" name="Variable">Kuis_TeksPembahasan</param>
+                            <param id="1" name="Value">&quot;Akar berfungsi menyerap air dan mineral dari tanah serta memperkokoh berdirinya tumbuhan.&quot;</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="790443530596537">
+                    <conditions>
+                        <condition id="-14" name="Compare variable" sid="489844721232055" type="System">
+                            <param id="0" name="Variable">DB_LevelDipilih</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">1</param>
+                        </condition>
+                        <condition id="-14" name="Compare variable" sid="207116911355421" type="System">
+                            <param id="0" name="Variable">Kuis_NoSoal</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">4</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="0" name="Set text" sid="942168455241313" type="Txt_Soal">
+                            <param id="0" name="Text">&quot;1. Bagian tumbuhan yang berfungsi menyerap air dan zat hara dari dalam tanah adalah...&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="644067533402294" type="Txt_OpsiA">
+                            <param id="0" name="Text">&quot;A. Akar&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="543049170626211" type="Txt_OpsiB">
+                            <param id="0" name="Text">&quot;B. Batang&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="481514496783210" type="Txt_OpsiC">
+                            <param id="0" name="Text">&quot;C. Daun&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="438238044551219" type="Txt_OpsiD">
+                            <param id="0" name="Text">&quot;D. Bunga&quot;</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="493059506233722" type="System">
+                            <param id="0" name="Variable">Kuis_KunciJawaban</param>
+                            <param id="1" name="Value">&quot;A&quot;</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="620448400688859" type="System">
+                            <param id="0" name="Variable">Kuis_TeksPembahasan</param>
+                            <param id="1" name="Value">&quot;Akar berfungsi menyerap air dan mineral dari tanah serta memperkokoh berdirinya tumbuhan.&quot;</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="964291566597233">
+                    <conditions>
+                        <condition id="-14" name="Compare variable" sid="562829599704381" type="System">
+                            <param id="0" name="Variable">DB_LevelDipilih</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">1</param>
+                        </condition>
+                        <condition id="-14" name="Compare variable" sid="997866661339227" type="System">
+                            <param id="0" name="Variable">Kuis_NoSoal</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">5</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="0" name="Set text" sid="377597034724664" type="Txt_Soal">
+                            <param id="0" name="Text">&quot;1. Bagian tumbuhan yang berfungsi menyerap air dan zat hara dari dalam tanah adalah...&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="605542026948307" type="Txt_OpsiA">
+                            <param id="0" name="Text">&quot;A. Akar&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="439946775437320" type="Txt_OpsiB">
+                            <param id="0" name="Text">&quot;B. Batang&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="960098439931263" type="Txt_OpsiC">
+                            <param id="0" name="Text">&quot;C. Daun&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="254786068821431" type="Txt_OpsiD">
+                            <param id="0" name="Text">&quot;D. Bunga&quot;</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="170740593980408" type="System">
+                            <param id="0" name="Variable">Kuis_KunciJawaban</param>
+                            <param id="1" name="Value">&quot;A&quot;</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="513162284162960" type="System">
+                            <param id="0" name="Variable">Kuis_TeksPembahasan</param>
+                            <param id="1" name="Value">&quot;Akar berfungsi menyerap air dan mineral dari tanah serta memperkokoh berdirinya tumbuhan.&quot;</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="944605621418627">
+                    <conditions>
+                        <condition id="-14" name="Compare variable" sid="775391366718640" type="System">
+                            <param id="0" name="Variable">DB_LevelDipilih</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">1</param>
+                        </condition>
+                        <condition id="-14" name="Compare variable" sid="881008150444872" type="System">
+                            <param id="0" name="Variable">Kuis_NoSoal</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">6</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="0" name="Set text" sid="882992751139328" type="Txt_Soal">
+                            <param id="0" name="Text">&quot;1. Bagian tumbuhan yang berfungsi menyerap air dan zat hara dari dalam tanah adalah...&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="741009652569296" type="Txt_OpsiA">
+                            <param id="0" name="Text">&quot;A. Akar&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="542895325850696" type="Txt_OpsiB">
+                            <param id="0" name="Text">&quot;B. Batang&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="745588339354497" type="Txt_OpsiC">
+                            <param id="0" name="Text">&quot;C. Daun&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="338276759488141" type="Txt_OpsiD">
+                            <param id="0" name="Text">&quot;D. Bunga&quot;</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="389892496563187" type="System">
+                            <param id="0" name="Variable">Kuis_KunciJawaban</param>
+                            <param id="1" name="Value">&quot;A&quot;</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="456232183928538" type="System">
+                            <param id="0" name="Variable">Kuis_TeksPembahasan</param>
+                            <param id="1" name="Value">&quot;Akar berfungsi menyerap air dan mineral dari tanah serta memperkokoh berdirinya tumbuhan.&quot;</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="604695765513737">
+                    <conditions>
+                        <condition id="-14" name="Compare variable" sid="609055993088758" type="System">
+                            <param id="0" name="Variable">DB_LevelDipilih</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">1</param>
+                        </condition>
+                        <condition id="-14" name="Compare variable" sid="141144417860643" type="System">
+                            <param id="0" name="Variable">Kuis_NoSoal</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">7</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="0" name="Set text" sid="268888085417023" type="Txt_Soal">
+                            <param id="0" name="Text">&quot;1. Bagian tumbuhan yang berfungsi menyerap air dan zat hara dari dalam tanah adalah...&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="182428766837431" type="Txt_OpsiA">
+                            <param id="0" name="Text">&quot;A. Akar&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="663515432897852" type="Txt_OpsiB">
+                            <param id="0" name="Text">&quot;B. Batang&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="691973390392157" type="Txt_OpsiC">
+                            <param id="0" name="Text">&quot;C. Daun&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="573117971718686" type="Txt_OpsiD">
+                            <param id="0" name="Text">&quot;D. Bunga&quot;</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="989289186496146" type="System">
+                            <param id="0" name="Variable">Kuis_KunciJawaban</param>
+                            <param id="1" name="Value">&quot;A&quot;</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="822575876755670" type="System">
+                            <param id="0" name="Variable">Kuis_TeksPembahasan</param>
+                            <param id="1" name="Value">&quot;Akar berfungsi menyerap air dan mineral dari tanah serta memperkokoh berdirinya tumbuhan.&quot;</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="625854444252012">
+                    <conditions>
+                        <condition id="-14" name="Compare variable" sid="553108120733480" type="System">
+                            <param id="0" name="Variable">DB_LevelDipilih</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">1</param>
+                        </condition>
+                        <condition id="-14" name="Compare variable" sid="933673352827396" type="System">
+                            <param id="0" name="Variable">Kuis_NoSoal</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">8</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="0" name="Set text" sid="474706324284114" type="Txt_Soal">
+                            <param id="0" name="Text">&quot;1. Bagian tumbuhan yang berfungsi menyerap air dan zat hara dari dalam tanah adalah...&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="289772787245132" type="Txt_OpsiA">
+                            <param id="0" name="Text">&quot;A. Akar&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="700309585431838" type="Txt_OpsiB">
+                            <param id="0" name="Text">&quot;B. Batang&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="340543601554606" type="Txt_OpsiC">
+                            <param id="0" name="Text">&quot;C. Daun&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="600574387605760" type="Txt_OpsiD">
+                            <param id="0" name="Text">&quot;D. Bunga&quot;</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="974110193357384" type="System">
+                            <param id="0" name="Variable">Kuis_KunciJawaban</param>
+                            <param id="1" name="Value">&quot;A&quot;</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="706034305680794" type="System">
+                            <param id="0" name="Variable">Kuis_TeksPembahasan</param>
+                            <param id="1" name="Value">&quot;Akar berfungsi menyerap air dan mineral dari tanah serta memperkokoh berdirinya tumbuhan.&quot;</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="821887062017186">
+                    <conditions>
+                        <condition id="-14" name="Compare variable" sid="317095233952929" type="System">
+                            <param id="0" name="Variable">DB_LevelDipilih</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">1</param>
+                        </condition>
+                        <condition id="-14" name="Compare variable" sid="219934792936276" type="System">
+                            <param id="0" name="Variable">Kuis_NoSoal</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">9</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="0" name="Set text" sid="136030369859317" type="Txt_Soal">
+                            <param id="0" name="Text">&quot;1. Bagian tumbuhan yang berfungsi menyerap air dan zat hara dari dalam tanah adalah...&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="896901222217087" type="Txt_OpsiA">
+                            <param id="0" name="Text">&quot;A. Akar&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="550084696659424" type="Txt_OpsiB">
+                            <param id="0" name="Text">&quot;B. Batang&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="771363609168687" type="Txt_OpsiC">
+                            <param id="0" name="Text">&quot;C. Daun&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="122822663043222" type="Txt_OpsiD">
+                            <param id="0" name="Text">&quot;D. Bunga&quot;</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="249887055431233" type="System">
+                            <param id="0" name="Variable">Kuis_KunciJawaban</param>
+                            <param id="1" name="Value">&quot;A&quot;</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="681707571724449" type="System">
+                            <param id="0" name="Variable">Kuis_TeksPembahasan</param>
+                            <param id="1" name="Value">&quot;Akar berfungsi menyerap air dan mineral dari tanah serta memperkokoh berdirinya tumbuhan.&quot;</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="672108391096833">
+                    <conditions>
+                        <condition id="-14" name="Compare variable" sid="304193967029857" type="System">
+                            <param id="0" name="Variable">DB_LevelDipilih</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">1</param>
+                        </condition>
+                        <condition id="-14" name="Compare variable" sid="162457083589957" type="System">
+                            <param id="0" name="Variable">Kuis_NoSoal</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">10</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="0" name="Set text" sid="609972571782463" type="Txt_Soal">
+                            <param id="0" name="Text">&quot;1. Bagian tumbuhan yang berfungsi menyerap air dan zat hara dari dalam tanah adalah...&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="176052603156965" type="Txt_OpsiA">
+                            <param id="0" name="Text">&quot;A. Akar&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="823562853581499" type="Txt_OpsiB">
+                            <param id="0" name="Text">&quot;B. Batang&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="283373611949388" type="Txt_OpsiC">
+                            <param id="0" name="Text">&quot;C. Daun&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="874590372682290" type="Txt_OpsiD">
+                            <param id="0" name="Text">&quot;D. Bunga&quot;</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="622088312045302" type="System">
+                            <param id="0" name="Variable">Kuis_KunciJawaban</param>
+                            <param id="1" name="Value">&quot;A&quot;</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="163592467110168" type="System">
+                            <param id="0" name="Variable">Kuis_TeksPembahasan</param>
+                            <param id="1" name="Value">&quot;Akar berfungsi menyerap air dan mineral dari tanah serta memperkokoh berdirinya tumbuhan.&quot;</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="783215648710453">
+                    <conditions>
+                        <condition id="-14" name="Compare variable" sid="712142048631375" type="System">
+                            <param id="0" name="Variable">DB_LevelDipilih</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">2</param>
+                        </condition>
+                        <condition id="-14" name="Compare variable" sid="653028147494197" type="System">
+                            <param id="0" name="Variable">Kuis_NoSoal</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">1</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="0" name="Set text" sid="235781860618987" type="Txt_Soal">
+                            <param id="0" name="Text">&quot;1. Bagian tumbuhan yang berfungsi menyerap air dan zat hara dari dalam tanah adalah...&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="753483061099744" type="Txt_OpsiA">
+                            <param id="0" name="Text">&quot;A. Akar&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="928177298889662" type="Txt_OpsiB">
+                            <param id="0" name="Text">&quot;B. Batang&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="375966538247203" type="Txt_OpsiC">
+                            <param id="0" name="Text">&quot;C. Daun&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="895887542978523" type="Txt_OpsiD">
+                            <param id="0" name="Text">&quot;D. Bunga&quot;</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="608562144531336" type="System">
+                            <param id="0" name="Variable">Kuis_KunciJawaban</param>
+                            <param id="1" name="Value">&quot;A&quot;</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="981677413972645" type="System">
+                            <param id="0" name="Variable">Kuis_TeksPembahasan</param>
+                            <param id="1" name="Value">&quot;Akar berfungsi menyerap air dan mineral dari tanah serta memperkokoh berdirinya tumbuhan.&quot;</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="200791771695115">
+                    <conditions>
+                        <condition id="-14" name="Compare variable" sid="254836653432382" type="System">
+                            <param id="0" name="Variable">DB_LevelDipilih</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">2</param>
+                        </condition>
+                        <condition id="-14" name="Compare variable" sid="554898037828613" type="System">
+                            <param id="0" name="Variable">Kuis_NoSoal</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">2</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="0" name="Set text" sid="692900090948158" type="Txt_Soal">
+                            <param id="0" name="Text">&quot;1. Bagian tumbuhan yang berfungsi menyerap air dan zat hara dari dalam tanah adalah...&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="523218059529058" type="Txt_OpsiA">
+                            <param id="0" name="Text">&quot;A. Akar&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="603600361502684" type="Txt_OpsiB">
+                            <param id="0" name="Text">&quot;B. Batang&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="363676747659687" type="Txt_OpsiC">
+                            <param id="0" name="Text">&quot;C. Daun&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="982503049323527" type="Txt_OpsiD">
+                            <param id="0" name="Text">&quot;D. Bunga&quot;</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="114534066272017" type="System">
+                            <param id="0" name="Variable">Kuis_KunciJawaban</param>
+                            <param id="1" name="Value">&quot;A&quot;</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="240736936431849" type="System">
+                            <param id="0" name="Variable">Kuis_TeksPembahasan</param>
+                            <param id="1" name="Value">&quot;Akar berfungsi menyerap air dan mineral dari tanah serta memperkokoh berdirinya tumbuhan.&quot;</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="135430282554136">
+                    <conditions>
+                        <condition id="-14" name="Compare variable" sid="779092697390481" type="System">
+                            <param id="0" name="Variable">DB_LevelDipilih</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">2</param>
+                        </condition>
+                        <condition id="-14" name="Compare variable" sid="667601196081492" type="System">
+                            <param id="0" name="Variable">Kuis_NoSoal</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">3</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="0" name="Set text" sid="884970583140103" type="Txt_Soal">
+                            <param id="0" name="Text">&quot;1. Bagian tumbuhan yang berfungsi menyerap air dan zat hara dari dalam tanah adalah...&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="154281342187945" type="Txt_OpsiA">
+                            <param id="0" name="Text">&quot;A. Akar&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="951284710067760" type="Txt_OpsiB">
+                            <param id="0" name="Text">&quot;B. Batang&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="569032891067683" type="Txt_OpsiC">
+                            <param id="0" name="Text">&quot;C. Daun&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="706816447862138" type="Txt_OpsiD">
+                            <param id="0" name="Text">&quot;D. Bunga&quot;</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="308722844434833" type="System">
+                            <param id="0" name="Variable">Kuis_KunciJawaban</param>
+                            <param id="1" name="Value">&quot;A&quot;</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="427734999734036" type="System">
+                            <param id="0" name="Variable">Kuis_TeksPembahasan</param>
+                            <param id="1" name="Value">&quot;Akar berfungsi menyerap air dan mineral dari tanah serta memperkokoh berdirinya tumbuhan.&quot;</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="875278171127269">
+                    <conditions>
+                        <condition id="-14" name="Compare variable" sid="290060612706027" type="System">
+                            <param id="0" name="Variable">DB_LevelDipilih</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">2</param>
+                        </condition>
+                        <condition id="-14" name="Compare variable" sid="996947130787915" type="System">
+                            <param id="0" name="Variable">Kuis_NoSoal</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">4</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="0" name="Set text" sid="412998373050827" type="Txt_Soal">
+                            <param id="0" name="Text">&quot;1. Bagian tumbuhan yang berfungsi menyerap air dan zat hara dari dalam tanah adalah...&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="313847818165700" type="Txt_OpsiA">
+                            <param id="0" name="Text">&quot;A. Akar&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="835914375851425" type="Txt_OpsiB">
+                            <param id="0" name="Text">&quot;B. Batang&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="494081938112629" type="Txt_OpsiC">
+                            <param id="0" name="Text">&quot;C. Daun&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="389176764054244" type="Txt_OpsiD">
+                            <param id="0" name="Text">&quot;D. Bunga&quot;</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="405790662191708" type="System">
+                            <param id="0" name="Variable">Kuis_KunciJawaban</param>
+                            <param id="1" name="Value">&quot;A&quot;</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="108647696827071" type="System">
+                            <param id="0" name="Variable">Kuis_TeksPembahasan</param>
+                            <param id="1" name="Value">&quot;Akar berfungsi menyerap air dan mineral dari tanah serta memperkokoh berdirinya tumbuhan.&quot;</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="744955258604635">
+                    <conditions>
+                        <condition id="-14" name="Compare variable" sid="870757263454711" type="System">
+                            <param id="0" name="Variable">DB_LevelDipilih</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">2</param>
+                        </condition>
+                        <condition id="-14" name="Compare variable" sid="159416753518710" type="System">
+                            <param id="0" name="Variable">Kuis_NoSoal</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">5</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="0" name="Set text" sid="461954110841787" type="Txt_Soal">
+                            <param id="0" name="Text">&quot;1. Bagian tumbuhan yang berfungsi menyerap air dan zat hara dari dalam tanah adalah...&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="859787973894380" type="Txt_OpsiA">
+                            <param id="0" name="Text">&quot;A. Akar&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="812183632925636" type="Txt_OpsiB">
+                            <param id="0" name="Text">&quot;B. Batang&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="699819822023985" type="Txt_OpsiC">
+                            <param id="0" name="Text">&quot;C. Daun&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="226821252384936" type="Txt_OpsiD">
+                            <param id="0" name="Text">&quot;D. Bunga&quot;</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="505461438314279" type="System">
+                            <param id="0" name="Variable">Kuis_KunciJawaban</param>
+                            <param id="1" name="Value">&quot;A&quot;</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="816509719528974" type="System">
+                            <param id="0" name="Variable">Kuis_TeksPembahasan</param>
+                            <param id="1" name="Value">&quot;Akar berfungsi menyerap air dan mineral dari tanah serta memperkokoh berdirinya tumbuhan.&quot;</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="379912110285921">
+                    <conditions>
+                        <condition id="-14" name="Compare variable" sid="161592723410769" type="System">
+                            <param id="0" name="Variable">DB_LevelDipilih</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">2</param>
+                        </condition>
+                        <condition id="-14" name="Compare variable" sid="482053840098511" type="System">
+                            <param id="0" name="Variable">Kuis_NoSoal</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">6</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="0" name="Set text" sid="647317618111999" type="Txt_Soal">
+                            <param id="0" name="Text">&quot;1. Bagian tumbuhan yang berfungsi menyerap air dan zat hara dari dalam tanah adalah...&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="579750015616001" type="Txt_OpsiA">
+                            <param id="0" name="Text">&quot;A. Akar&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="112119319814436" type="Txt_OpsiB">
+                            <param id="0" name="Text">&quot;B. Batang&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="768505359017447" type="Txt_OpsiC">
+                            <param id="0" name="Text">&quot;C. Daun&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="643669513943220" type="Txt_OpsiD">
+                            <param id="0" name="Text">&quot;D. Bunga&quot;</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="929455613805153" type="System">
+                            <param id="0" name="Variable">Kuis_KunciJawaban</param>
+                            <param id="1" name="Value">&quot;A&quot;</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="770493083760386" type="System">
+                            <param id="0" name="Variable">Kuis_TeksPembahasan</param>
+                            <param id="1" name="Value">&quot;Akar berfungsi menyerap air dan mineral dari tanah serta memperkokoh berdirinya tumbuhan.&quot;</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="609951350627089">
+                    <conditions>
+                        <condition id="-14" name="Compare variable" sid="719680355031667" type="System">
+                            <param id="0" name="Variable">DB_LevelDipilih</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">2</param>
+                        </condition>
+                        <condition id="-14" name="Compare variable" sid="965975896381213" type="System">
+                            <param id="0" name="Variable">Kuis_NoSoal</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">7</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="0" name="Set text" sid="938260152025881" type="Txt_Soal">
+                            <param id="0" name="Text">&quot;1. Bagian tumbuhan yang berfungsi menyerap air dan zat hara dari dalam tanah adalah...&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="477526391329464" type="Txt_OpsiA">
+                            <param id="0" name="Text">&quot;A. Akar&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="603342822400619" type="Txt_OpsiB">
+                            <param id="0" name="Text">&quot;B. Batang&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="391804748230033" type="Txt_OpsiC">
+                            <param id="0" name="Text">&quot;C. Daun&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="407304189960467" type="Txt_OpsiD">
+                            <param id="0" name="Text">&quot;D. Bunga&quot;</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="645412572353794" type="System">
+                            <param id="0" name="Variable">Kuis_KunciJawaban</param>
+                            <param id="1" name="Value">&quot;A&quot;</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="737721079098405" type="System">
+                            <param id="0" name="Variable">Kuis_TeksPembahasan</param>
+                            <param id="1" name="Value">&quot;Akar berfungsi menyerap air dan mineral dari tanah serta memperkokoh berdirinya tumbuhan.&quot;</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="379193743561717">
+                    <conditions>
+                        <condition id="-14" name="Compare variable" sid="814095438349740" type="System">
+                            <param id="0" name="Variable">DB_LevelDipilih</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">2</param>
+                        </condition>
+                        <condition id="-14" name="Compare variable" sid="690337392643074" type="System">
+                            <param id="0" name="Variable">Kuis_NoSoal</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">8</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="0" name="Set text" sid="407109745744424" type="Txt_Soal">
+                            <param id="0" name="Text">&quot;1. Bagian tumbuhan yang berfungsi menyerap air dan zat hara dari dalam tanah adalah...&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="965344120382285" type="Txt_OpsiA">
+                            <param id="0" name="Text">&quot;A. Akar&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="277241233221742" type="Txt_OpsiB">
+                            <param id="0" name="Text">&quot;B. Batang&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="781907266913965" type="Txt_OpsiC">
+                            <param id="0" name="Text">&quot;C. Daun&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="418507742072988" type="Txt_OpsiD">
+                            <param id="0" name="Text">&quot;D. Bunga&quot;</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="729838215857214" type="System">
+                            <param id="0" name="Variable">Kuis_KunciJawaban</param>
+                            <param id="1" name="Value">&quot;A&quot;</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="364545854474656" type="System">
+                            <param id="0" name="Variable">Kuis_TeksPembahasan</param>
+                            <param id="1" name="Value">&quot;Akar berfungsi menyerap air dan mineral dari tanah serta memperkokoh berdirinya tumbuhan.&quot;</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="766652935831667">
+                    <conditions>
+                        <condition id="-14" name="Compare variable" sid="391159366574966" type="System">
+                            <param id="0" name="Variable">DB_LevelDipilih</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">2</param>
+                        </condition>
+                        <condition id="-14" name="Compare variable" sid="930201355900010" type="System">
+                            <param id="0" name="Variable">Kuis_NoSoal</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">9</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="0" name="Set text" sid="384067887644370" type="Txt_Soal">
+                            <param id="0" name="Text">&quot;1. Bagian tumbuhan yang berfungsi menyerap air dan zat hara dari dalam tanah adalah...&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="688887714254476" type="Txt_OpsiA">
+                            <param id="0" name="Text">&quot;A. Akar&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="128365860862838" type="Txt_OpsiB">
+                            <param id="0" name="Text">&quot;B. Batang&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="613378953717200" type="Txt_OpsiC">
+                            <param id="0" name="Text">&quot;C. Daun&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="662051195293624" type="Txt_OpsiD">
+                            <param id="0" name="Text">&quot;D. Bunga&quot;</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="301764442517995" type="System">
+                            <param id="0" name="Variable">Kuis_KunciJawaban</param>
+                            <param id="1" name="Value">&quot;A&quot;</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="902697843503314" type="System">
+                            <param id="0" name="Variable">Kuis_TeksPembahasan</param>
+                            <param id="1" name="Value">&quot;Akar berfungsi menyerap air dan mineral dari tanah serta memperkokoh berdirinya tumbuhan.&quot;</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="581082985582940">
+                    <conditions>
+                        <condition id="-14" name="Compare variable" sid="777052846482668" type="System">
+                            <param id="0" name="Variable">DB_LevelDipilih</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">2</param>
+                        </condition>
+                        <condition id="-14" name="Compare variable" sid="119831593970956" type="System">
+                            <param id="0" name="Variable">Kuis_NoSoal</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">10</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="0" name="Set text" sid="652498603041841" type="Txt_Soal">
+                            <param id="0" name="Text">&quot;1. Bagian tumbuhan yang berfungsi menyerap air dan zat hara dari dalam tanah adalah...&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="162327118813900" type="Txt_OpsiA">
+                            <param id="0" name="Text">&quot;A. Akar&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="890477650934697" type="Txt_OpsiB">
+                            <param id="0" name="Text">&quot;B. Batang&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="391476532029657" type="Txt_OpsiC">
+                            <param id="0" name="Text">&quot;C. Daun&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="836891940957704" type="Txt_OpsiD">
+                            <param id="0" name="Text">&quot;D. Bunga&quot;</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="698499885233193" type="System">
+                            <param id="0" name="Variable">Kuis_KunciJawaban</param>
+                            <param id="1" name="Value">&quot;A&quot;</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="486723547789119" type="System">
+                            <param id="0" name="Variable">Kuis_TeksPembahasan</param>
+                            <param id="1" name="Value">&quot;Akar berfungsi menyerap air dan mineral dari tanah serta memperkokoh berdirinya tumbuhan.&quot;</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="278010772464192">
+                    <conditions>
+                        <condition id="-14" name="Compare variable" sid="491356006928490" type="System">
+                            <param id="0" name="Variable">DB_LevelDipilih</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">3</param>
+                        </condition>
+                        <condition id="-14" name="Compare variable" sid="671219940429309" type="System">
+                            <param id="0" name="Variable">Kuis_NoSoal</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">1</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="0" name="Set text" sid="688565250076533" type="Txt_Soal">
+                            <param id="0" name="Text">&quot;1. Bagian tumbuhan yang berfungsi menyerap air dan zat hara dari dalam tanah adalah...&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="971927417183274" type="Txt_OpsiA">
+                            <param id="0" name="Text">&quot;A. Akar&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="594649795944914" type="Txt_OpsiB">
+                            <param id="0" name="Text">&quot;B. Batang&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="307888931041421" type="Txt_OpsiC">
+                            <param id="0" name="Text">&quot;C. Daun&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="804790128044594" type="Txt_OpsiD">
+                            <param id="0" name="Text">&quot;D. Bunga&quot;</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="163568612535873" type="System">
+                            <param id="0" name="Variable">Kuis_KunciJawaban</param>
+                            <param id="1" name="Value">&quot;A&quot;</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="123908243061604" type="System">
+                            <param id="0" name="Variable">Kuis_TeksPembahasan</param>
+                            <param id="1" name="Value">&quot;Akar berfungsi menyerap air dan mineral dari tanah serta memperkokoh berdirinya tumbuhan.&quot;</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="825089477009276">
+                    <conditions>
+                        <condition id="-14" name="Compare variable" sid="783745335034725" type="System">
+                            <param id="0" name="Variable">DB_LevelDipilih</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">3</param>
+                        </condition>
+                        <condition id="-14" name="Compare variable" sid="172676783725984" type="System">
+                            <param id="0" name="Variable">Kuis_NoSoal</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">2</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="0" name="Set text" sid="429902722863921" type="Txt_Soal">
+                            <param id="0" name="Text">&quot;1. Bagian tumbuhan yang berfungsi menyerap air dan zat hara dari dalam tanah adalah...&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="918120033242464" type="Txt_OpsiA">
+                            <param id="0" name="Text">&quot;A. Akar&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="773165903718660" type="Txt_OpsiB">
+                            <param id="0" name="Text">&quot;B. Batang&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="632261713410728" type="Txt_OpsiC">
+                            <param id="0" name="Text">&quot;C. Daun&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="186604311732056" type="Txt_OpsiD">
+                            <param id="0" name="Text">&quot;D. Bunga&quot;</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="671612937043134" type="System">
+                            <param id="0" name="Variable">Kuis_KunciJawaban</param>
+                            <param id="1" name="Value">&quot;A&quot;</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="319854417695967" type="System">
+                            <param id="0" name="Variable">Kuis_TeksPembahasan</param>
+                            <param id="1" name="Value">&quot;Akar berfungsi menyerap air dan mineral dari tanah serta memperkokoh berdirinya tumbuhan.&quot;</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="201533723366444">
+                    <conditions>
+                        <condition id="-14" name="Compare variable" sid="568129053642075" type="System">
+                            <param id="0" name="Variable">DB_LevelDipilih</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">3</param>
+                        </condition>
+                        <condition id="-14" name="Compare variable" sid="573332104849533" type="System">
+                            <param id="0" name="Variable">Kuis_NoSoal</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">3</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="0" name="Set text" sid="704990209122583" type="Txt_Soal">
+                            <param id="0" name="Text">&quot;1. Bagian tumbuhan yang berfungsi menyerap air dan zat hara dari dalam tanah adalah...&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="120642631036215" type="Txt_OpsiA">
+                            <param id="0" name="Text">&quot;A. Akar&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="763788234052298" type="Txt_OpsiB">
+                            <param id="0" name="Text">&quot;B. Batang&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="559270702092823" type="Txt_OpsiC">
+                            <param id="0" name="Text">&quot;C. Daun&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="529115635731464" type="Txt_OpsiD">
+                            <param id="0" name="Text">&quot;D. Bunga&quot;</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="238679400383623" type="System">
+                            <param id="0" name="Variable">Kuis_KunciJawaban</param>
+                            <param id="1" name="Value">&quot;A&quot;</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="270020183648878" type="System">
+                            <param id="0" name="Variable">Kuis_TeksPembahasan</param>
+                            <param id="1" name="Value">&quot;Akar berfungsi menyerap air dan mineral dari tanah serta memperkokoh berdirinya tumbuhan.&quot;</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="649179961442334">
+                    <conditions>
+                        <condition id="-14" name="Compare variable" sid="187756925291945" type="System">
+                            <param id="0" name="Variable">DB_LevelDipilih</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">3</param>
+                        </condition>
+                        <condition id="-14" name="Compare variable" sid="742010408730567" type="System">
+                            <param id="0" name="Variable">Kuis_NoSoal</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">4</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="0" name="Set text" sid="277315670953330" type="Txt_Soal">
+                            <param id="0" name="Text">&quot;1. Bagian tumbuhan yang berfungsi menyerap air dan zat hara dari dalam tanah adalah...&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="505701713211656" type="Txt_OpsiA">
+                            <param id="0" name="Text">&quot;A. Akar&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="602620314682521" type="Txt_OpsiB">
+                            <param id="0" name="Text">&quot;B. Batang&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="943758113848642" type="Txt_OpsiC">
+                            <param id="0" name="Text">&quot;C. Daun&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="419269321645483" type="Txt_OpsiD">
+                            <param id="0" name="Text">&quot;D. Bunga&quot;</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="500175508315876" type="System">
+                            <param id="0" name="Variable">Kuis_KunciJawaban</param>
+                            <param id="1" name="Value">&quot;A&quot;</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="727643798573672" type="System">
+                            <param id="0" name="Variable">Kuis_TeksPembahasan</param>
+                            <param id="1" name="Value">&quot;Akar berfungsi menyerap air dan mineral dari tanah serta memperkokoh berdirinya tumbuhan.&quot;</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="432655585529634">
+                    <conditions>
+                        <condition id="-14" name="Compare variable" sid="979093658110279" type="System">
+                            <param id="0" name="Variable">DB_LevelDipilih</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">3</param>
+                        </condition>
+                        <condition id="-14" name="Compare variable" sid="160354984455868" type="System">
+                            <param id="0" name="Variable">Kuis_NoSoal</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">5</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="0" name="Set text" sid="186491409437756" type="Txt_Soal">
+                            <param id="0" name="Text">&quot;1. Bagian tumbuhan yang berfungsi menyerap air dan zat hara dari dalam tanah adalah...&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="623260331884410" type="Txt_OpsiA">
+                            <param id="0" name="Text">&quot;A. Akar&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="212143232825675" type="Txt_OpsiB">
+                            <param id="0" name="Text">&quot;B. Batang&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="292678762850056" type="Txt_OpsiC">
+                            <param id="0" name="Text">&quot;C. Daun&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="338720107450079" type="Txt_OpsiD">
+                            <param id="0" name="Text">&quot;D. Bunga&quot;</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="810960229552879" type="System">
+                            <param id="0" name="Variable">Kuis_KunciJawaban</param>
+                            <param id="1" name="Value">&quot;A&quot;</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="971330347321010" type="System">
+                            <param id="0" name="Variable">Kuis_TeksPembahasan</param>
+                            <param id="1" name="Value">&quot;Akar berfungsi menyerap air dan mineral dari tanah serta memperkokoh berdirinya tumbuhan.&quot;</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="615165019102061">
+                    <conditions>
+                        <condition id="-14" name="Compare variable" sid="341726362289151" type="System">
+                            <param id="0" name="Variable">DB_LevelDipilih</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">3</param>
+                        </condition>
+                        <condition id="-14" name="Compare variable" sid="774240982198518" type="System">
+                            <param id="0" name="Variable">Kuis_NoSoal</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">6</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="0" name="Set text" sid="640267834099728" type="Txt_Soal">
+                            <param id="0" name="Text">&quot;1. Bagian tumbuhan yang berfungsi menyerap air dan zat hara dari dalam tanah adalah...&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="417299321970035" type="Txt_OpsiA">
+                            <param id="0" name="Text">&quot;A. Akar&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="721732955791701" type="Txt_OpsiB">
+                            <param id="0" name="Text">&quot;B. Batang&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="816572993881308" type="Txt_OpsiC">
+                            <param id="0" name="Text">&quot;C. Daun&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="731807534423745" type="Txt_OpsiD">
+                            <param id="0" name="Text">&quot;D. Bunga&quot;</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="728642708359383" type="System">
+                            <param id="0" name="Variable">Kuis_KunciJawaban</param>
+                            <param id="1" name="Value">&quot;A&quot;</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="966430805139824" type="System">
+                            <param id="0" name="Variable">Kuis_TeksPembahasan</param>
+                            <param id="1" name="Value">&quot;Akar berfungsi menyerap air dan mineral dari tanah serta memperkokoh berdirinya tumbuhan.&quot;</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="503046786223331">
+                    <conditions>
+                        <condition id="-14" name="Compare variable" sid="868216081239551" type="System">
+                            <param id="0" name="Variable">DB_LevelDipilih</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">3</param>
+                        </condition>
+                        <condition id="-14" name="Compare variable" sid="341429301758323" type="System">
+                            <param id="0" name="Variable">Kuis_NoSoal</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">7</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="0" name="Set text" sid="573079285780665" type="Txt_Soal">
+                            <param id="0" name="Text">&quot;1. Bagian tumbuhan yang berfungsi menyerap air dan zat hara dari dalam tanah adalah...&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="463755770156267" type="Txt_OpsiA">
+                            <param id="0" name="Text">&quot;A. Akar&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="221238120923128" type="Txt_OpsiB">
+                            <param id="0" name="Text">&quot;B. Batang&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="848418821682746" type="Txt_OpsiC">
+                            <param id="0" name="Text">&quot;C. Daun&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="302575387917817" type="Txt_OpsiD">
+                            <param id="0" name="Text">&quot;D. Bunga&quot;</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="390376551923674" type="System">
+                            <param id="0" name="Variable">Kuis_KunciJawaban</param>
+                            <param id="1" name="Value">&quot;A&quot;</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="994251234082785" type="System">
+                            <param id="0" name="Variable">Kuis_TeksPembahasan</param>
+                            <param id="1" name="Value">&quot;Akar berfungsi menyerap air dan mineral dari tanah serta memperkokoh berdirinya tumbuhan.&quot;</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="489851277482904">
+                    <conditions>
+                        <condition id="-14" name="Compare variable" sid="267320389429101" type="System">
+                            <param id="0" name="Variable">DB_LevelDipilih</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">3</param>
+                        </condition>
+                        <condition id="-14" name="Compare variable" sid="683082872513204" type="System">
+                            <param id="0" name="Variable">Kuis_NoSoal</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">8</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="0" name="Set text" sid="835091203751576" type="Txt_Soal">
+                            <param id="0" name="Text">&quot;1. Bagian tumbuhan yang berfungsi menyerap air dan zat hara dari dalam tanah adalah...&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="263852926774075" type="Txt_OpsiA">
+                            <param id="0" name="Text">&quot;A. Akar&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="711739712465607" type="Txt_OpsiB">
+                            <param id="0" name="Text">&quot;B. Batang&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="554154686936082" type="Txt_OpsiC">
+                            <param id="0" name="Text">&quot;C. Daun&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="108167339553378" type="Txt_OpsiD">
+                            <param id="0" name="Text">&quot;D. Bunga&quot;</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="280183837609663" type="System">
+                            <param id="0" name="Variable">Kuis_KunciJawaban</param>
+                            <param id="1" name="Value">&quot;A&quot;</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="850996663362431" type="System">
+                            <param id="0" name="Variable">Kuis_TeksPembahasan</param>
+                            <param id="1" name="Value">&quot;Akar berfungsi menyerap air dan mineral dari tanah serta memperkokoh berdirinya tumbuhan.&quot;</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="429620727554587">
+                    <conditions>
+                        <condition id="-14" name="Compare variable" sid="220853217168502" type="System">
+                            <param id="0" name="Variable">DB_LevelDipilih</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">3</param>
+                        </condition>
+                        <condition id="-14" name="Compare variable" sid="556182579951294" type="System">
+                            <param id="0" name="Variable">Kuis_NoSoal</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">9</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="0" name="Set text" sid="156801991979534" type="Txt_Soal">
+                            <param id="0" name="Text">&quot;1. Bagian tumbuhan yang berfungsi menyerap air dan zat hara dari dalam tanah adalah...&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="586236971711173" type="Txt_OpsiA">
+                            <param id="0" name="Text">&quot;A. Akar&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="462063955994129" type="Txt_OpsiB">
+                            <param id="0" name="Text">&quot;B. Batang&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="808769600626075" type="Txt_OpsiC">
+                            <param id="0" name="Text">&quot;C. Daun&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="380523387156585" type="Txt_OpsiD">
+                            <param id="0" name="Text">&quot;D. Bunga&quot;</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="753113097791627" type="System">
+                            <param id="0" name="Variable">Kuis_KunciJawaban</param>
+                            <param id="1" name="Value">&quot;A&quot;</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="285423088073146" type="System">
+                            <param id="0" name="Variable">Kuis_TeksPembahasan</param>
+                            <param id="1" name="Value">&quot;Akar berfungsi menyerap air dan mineral dari tanah serta memperkokoh berdirinya tumbuhan.&quot;</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="157020199347829">
+                    <conditions>
+                        <condition id="-14" name="Compare variable" sid="359239745901732" type="System">
+                            <param id="0" name="Variable">DB_LevelDipilih</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">3</param>
+                        </condition>
+                        <condition id="-14" name="Compare variable" sid="307638219245660" type="System">
+                            <param id="0" name="Variable">Kuis_NoSoal</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">10</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="0" name="Set text" sid="349864364953768" type="Txt_Soal">
+                            <param id="0" name="Text">&quot;1. Bagian tumbuhan yang berfungsi menyerap air dan zat hara dari dalam tanah adalah...&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="277015111703986" type="Txt_OpsiA">
+                            <param id="0" name="Text">&quot;A. Akar&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="546336957619025" type="Txt_OpsiB">
+                            <param id="0" name="Text">&quot;B. Batang&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="408545577457750" type="Txt_OpsiC">
+                            <param id="0" name="Text">&quot;C. Daun&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="501201779421138" type="Txt_OpsiD">
+                            <param id="0" name="Text">&quot;D. Bunga&quot;</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="350985793678301" type="System">
+                            <param id="0" name="Variable">Kuis_KunciJawaban</param>
+                            <param id="1" name="Value">&quot;A&quot;</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="123297404183284" type="System">
+                            <param id="0" name="Variable">Kuis_TeksPembahasan</param>
+                            <param id="1" name="Value">&quot;Akar berfungsi menyerap air dan mineral dari tanah serta memperkokoh berdirinya tumbuhan.&quot;</param>
+                        </action>
+                    </actions>
+                </event-block>
+            </sub-events>
+        </event-block>
+        <event-block sid="921080728171555">
+            <conditions>
+                <condition id="3" name="On touched object" sid="270217540073301" type="Touch">
+                    <param id="0" name="Object">Btn_OpsiA</param>
+                </condition>
+                <condition id="-9" name="Layer is visible" sid="266172430247377" type="System">
+                    <param id="0" name="Layer">&quot;UI_Kuis&quot;</param>
+                </condition>
+                <condition id="-9" inverted="1" name="Layer is visible" sid="256667211335933" type="System">
+                    <param id="0" name="Layer">&quot;Popup_Pembahasan&quot;</param>
+                </condition>
+                <condition id="-9" inverted="1" name="Layer is visible" sid="460884056112035" type="System">
+                    <param id="0" name="Layer">&quot;Popup_Keluar&quot;</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="0" name="Call function" sid="203978120668816" type="Function">
+                    <param id="0" name="Name">&quot;CekJawaban&quot;</param>
+                    <param id="1" name="Parameter {n}">&quot;A&quot;</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="112011955213968">
+            <conditions>
+                <condition id="3" name="On touched object" sid="743059014542174" type="Touch">
+                    <param id="0" name="Object">Btn_OpsiB</param>
+                </condition>
+                <condition id="-9" name="Layer is visible" sid="973581357097173" type="System">
+                    <param id="0" name="Layer">&quot;UI_Kuis&quot;</param>
+                </condition>
+                <condition id="-9" inverted="1" name="Layer is visible" sid="428667883485111" type="System">
+                    <param id="0" name="Layer">&quot;Popup_Pembahasan&quot;</param>
+                </condition>
+                <condition id="-9" inverted="1" name="Layer is visible" sid="165319840808645" type="System">
+                    <param id="0" name="Layer">&quot;Popup_Keluar&quot;</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="0" name="Call function" sid="512209743799647" type="Function">
+                    <param id="0" name="Name">&quot;CekJawaban&quot;</param>
+                    <param id="1" name="Parameter {n}">&quot;B&quot;</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="328929325585831">
+            <conditions>
+                <condition id="3" name="On touched object" sid="656393506271050" type="Touch">
+                    <param id="0" name="Object">Btn_OpsiC</param>
+                </condition>
+                <condition id="-9" name="Layer is visible" sid="217459328110583" type="System">
+                    <param id="0" name="Layer">&quot;UI_Kuis&quot;</param>
+                </condition>
+                <condition id="-9" inverted="1" name="Layer is visible" sid="218798097962563" type="System">
+                    <param id="0" name="Layer">&quot;Popup_Pembahasan&quot;</param>
+                </condition>
+                <condition id="-9" inverted="1" name="Layer is visible" sid="664893547900058" type="System">
+                    <param id="0" name="Layer">&quot;Popup_Keluar&quot;</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="0" name="Call function" sid="868790132497631" type="Function">
+                    <param id="0" name="Name">&quot;CekJawaban&quot;</param>
+                    <param id="1" name="Parameter {n}">&quot;C&quot;</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="184657873607247">
+            <conditions>
+                <condition id="3" name="On touched object" sid="353942484854837" type="Touch">
+                    <param id="0" name="Object">Btn_OpsiD</param>
+                </condition>
+                <condition id="-9" name="Layer is visible" sid="249810199959243" type="System">
+                    <param id="0" name="Layer">&quot;UI_Kuis&quot;</param>
+                </condition>
+                <condition id="-9" inverted="1" name="Layer is visible" sid="542434781422082" type="System">
+                    <param id="0" name="Layer">&quot;Popup_Pembahasan&quot;</param>
+                </condition>
+                <condition id="-9" inverted="1" name="Layer is visible" sid="986975232311529" type="System">
+                    <param id="0" name="Layer">&quot;Popup_Keluar&quot;</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="0" name="Call function" sid="536548191408742" type="Function">
+                    <param id="0" name="Name">&quot;CekJawaban&quot;</param>
+                    <param id="1" name="Parameter {n}">&quot;D&quot;</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="761254786079462">
+            <conditions>
+                <condition id="0" name="On function" sid="452155750942724" type="Function">
+                    <param id="0" name="Name">&quot;CekJawaban&quot;</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="0" name="Set text" sid="859517883163592" type="Txt_Pembahasan">
+                    <param id="0" name="Text">Kuis_TeksPembahasan</param>
+                </action>
+                <action id="-4" name="Set layer visible" sid="765315777196305" type="System">
+                    <param id="0" name="Layer">&quot;Popup_Pembahasan&quot;</param>
+                    <param id="1" name="Visibility">1</param>
+                </action>
+            </actions>
+            <sub-events>
+                <event-block sid="347943141678030">
+                    <conditions>
+                        <condition id="-8" name="Compare two values" sid="870546266898408" type="System">
+                            <param id="0" name="First value">Function.Param(0)</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Second value">Kuis_KunciJawaban</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="-10" name="Add to" sid="942767198224998" type="System">
+                            <param id="0" name="Variable">DB_Skor</param>
+                            <param id="1" name="Value">10</param>
+                        </action>
+                        <action id="0" name="Set text" sid="673369285864955" type="Txt_Skor">
+                            <param id="0" name="Text">&quot;Skor : &quot; &amp; DB_Skor</param>
+                        </action>
+                        <action id="0" name="Set text" sid="600841946777957" type="Txt_HeaderPembahasan">
+                            <param id="0" name="Text">&quot;Jawaban Benar!&quot;</param>
+                        </action>
+                        <action id="4" name="Set font color" sid="220099634813495" type="Txt_HeaderPembahasan">
+                            <param id="0" name="Color">rgb(255, 255, 255)</param>
+                        </action>
+                    </actions>
+                    <sub-events>
+                        <event-block sid="608430195714006">
+                            <conditions>
+                                <condition id="-14" name="Compare variable" sid="306658203122530" type="System">
+                                    <param id="0" name="Variable">DB_SfxAktif</param>
+                                    <param id="1" name="Comparison">0</param>
+                                    <param id="2" name="Value">1</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="0" name="Play" sid="970973790287327" type="Audio">
+                                    <param id="0" name="Audio file">sfx_benar</param>
+                                    <param id="2" name="Loop">0</param>
+                                    <param id="3" name="Volume">0</param>
+                                    <param id="1" name="Tag (optional)">&quot;sfx&quot;</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                    </sub-events>
+                </event-block>
+                <event-block sid="387291704061737">
+                    <conditions>
+                        <condition id="-22" name="Else" sid="807253430542481" type="System" />
+                    </conditions>
+                    <actions>
+                        <action id="-11" name="Subtract from" sid="799475221642992" type="System">
+                            <param id="0" name="Variable">Kuis_Nyawa</param>
+                            <param id="1" name="Value">1</param>
+                        </action>
+                        <action id="0" name="Set text" sid="236991132082794" type="Txt_Skor">
+                            <param id="0" name="Text">&quot;Skor : &quot; &amp; DB_Skor</param>
+                        </action>
+                        <action id="0" name="Set text" sid="759873674919783" type="Txt_HeaderPembahasan">
+                            <param id="0" name="Text">&quot;Jawaban Salah!&quot;</param>
+                        </action>
+                        <action id="0" name="Call function" sid="155639313197497" type="Function">
+                            <param id="0" name="Name">&quot;UpdateHudNyawa&quot;</param>
+                            <param id="1" name="Parameter {n}"></param>
+                        </action>
+                    </actions>
+                    <sub-events>
+                        <event-block sid="607637956738008">
+                            <conditions>
+                                <condition id="-14" name="Compare variable" sid="870390162757273" type="System">
+                                    <param id="0" name="Variable">DB_SfxAktif</param>
+                                    <param id="1" name="Comparison">0</param>
+                                    <param id="2" name="Value">1</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="0" name="Play" sid="244132639080168" type="Audio">
+                                    <param id="0" name="Audio file">sfx_salah</param>
+                                    <param id="2" name="Loop">0</param>
+                                    <param id="3" name="Volume">0</param>
+                                    <param id="1" name="Tag (optional)">&quot;sfx&quot;</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                    </sub-events>
+                </event-block>
+            </sub-events>
+        </event-block>
+        <event-block sid="383282576152907">
+            <conditions>
+                <condition id="3" name="On touched object" sid="879995707949142" type="Touch">
+                    <param id="0" name="Object">Btn_LanjutPembahasan</param>
+                </condition>
+                <condition id="-9" name="Layer is visible" sid="589793444932227" type="System">
+                    <param id="0" name="Layer">&quot;Popup_Pembahasan&quot;</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="-4" name="Set layer visible" sid="149990615008116" type="System">
+                    <param id="0" name="Layer">&quot;Popup_Pembahasan&quot;</param>
+                    <param id="1" name="Visibility">0</param>
+                </action>
+                <action id="-4" name="Set layer visible" sid="826873140376519" type="System">
+                    <param id="0" name="Layer">&quot;UI_Kuis&quot;</param>
+                    <param id="1" name="Visibility">0</param>
+                </action>
+            </actions>
+            <sub-events>
+                <event-block sid="129620133073740">
+                    <conditions>
+                        <condition id="-14" name="Compare variable" sid="754655116772324" type="System">
+                            <param id="0" name="Variable">DB_SfxAktif</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">1</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="0" name="Play" sid="198793070173247" type="Audio">
+                            <param id="0" name="Audio file">sfx_benar</param>
+                            <param id="2" name="Loop">0</param>
+                            <param id="3" name="Volume">0</param>
+                            <param id="1" name="Tag (optional)">&quot;sfx&quot;</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="571382833099525">
+                    <conditions>
+                        <condition id="-14" name="Compare variable" sid="867423056337007" type="System">
+                            <param id="0" name="Variable">Kuis_Nyawa</param>
+                            <param id="1" name="Comparison">3</param>
+                            <param id="2" name="Value">0</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="-4" name="Set layer visible" sid="267935845351555" type="System">
+                            <param id="0" name="Layer">&quot;Popup_GameOver&quot;</param>
+                            <param id="1" name="Visibility">1</param>
+                        </action>
+                    </actions>
+                    <sub-events>
+                        <event-block sid="155455589976964">
+                            <conditions>
+                                <condition id="-14" name="Compare variable" sid="592916717609127" type="System">
+                                    <param id="0" name="Variable">DB_SfxAktif</param>
+                                    <param id="1" name="Comparison">0</param>
+                                    <param id="2" name="Value">1</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="0" name="Play" sid="523490842211130" type="Audio">
+                                    <param id="0" name="Audio file">sfx_kalah</param>
+                                    <param id="2" name="Loop">0</param>
+                                    <param id="3" name="Volume">0</param>
+                                    <param id="1" name="Tag (optional)">&quot;sfx&quot;</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                    </sub-events>
+                </event-block>
+                <event-block sid="997251658996012">
+                    <conditions>
+                        <condition id="-22" name="Else" sid="417281664724649" type="System" />
+                        <condition id="-14" name="Compare variable" sid="265333473319332" type="System">
+                            <param id="0" name="Variable">Kuis_NoSoal</param>
+                            <param id="1" name="Comparison">5</param>
+                            <param id="2" name="Value">10</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="5" name="Set frame" sid="626317544485970" type="Hud_BintangHasil">
+                            <param id="0" name="Frame number">Kuis_Nyawa</param>
+                        </action>
+                        <action id="0" name="Set text" sid="112760653487512" type="Txt_JudulHasil">
+                            <param id="0" name="Text">&quot;Level &quot; &amp; DB_LevelDipilih &amp; &quot; Selesai!&quot;</param>
+                        </action>
+                        <action id="0" name="Set text" sid="146974797985578" type="Txt_RincianHasil">
+                            <param id="0" name="Text">&quot;Skor : &quot; &amp; DB_Skor &amp; newline &amp; &quot;Nyawa : &quot; &amp; Kuis_Nyawa &amp; newline &amp; &quot;Bintang : &quot; &amp; Kuis_Nyawa</param>
+                        </action>
+                        <action id="-4" name="Set layer visible" sid="585487610226018" type="System">
+                            <param id="0" name="Layer">&quot;Popup_HasilLevel&quot;</param>
+                            <param id="1" name="Visibility">1</param>
+                        </action>
+                    </actions>
+                    <sub-events>
+                        <event-block sid="911893576983664">
+                            <conditions>
+                                <condition id="-14" name="Compare variable" sid="921361103354346" type="System">
+                                    <param id="0" name="Variable">DB_LevelDipilih</param>
+                                    <param id="1" name="Comparison">5</param>
+                                    <param id="2" name="Value">DB_LevelTerbuka</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="-9" name="Set value" sid="479834534104199" type="System">
+                                    <param id="0" name="Variable">DB_LevelTerbuka</param>
+                                    <param id="1" name="Value">min(3, DB_LevelDipilih + 1)</param>
+                                </action>
+                                <action id="0" name="Set item" sid="733641581079177" type="LocalStorage">
+                                    <param id="0" name="Key">&quot;DB_LevelTerbuka&quot;</param>
+                                    <param id="1" name="Value">DB_LevelTerbuka</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                        <event-block sid="781530038024260">
+                            <conditions>
+                                <condition id="-14" name="Compare variable" sid="198827372745831" type="System">
+                                    <param id="0" name="Variable">DB_LevelDipilih</param>
+                                    <param id="1" name="Comparison">0</param>
+                                    <param id="2" name="Value">1</param>
+                                </condition>
+                                <condition id="-14" name="Compare variable" sid="695223461987109" type="System">
+                                    <param id="0" name="Variable">Kuis_Nyawa</param>
+                                    <param id="1" name="Comparison">4</param>
+                                    <param id="2" name="Value">DB_BintangLevel1</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="-9" name="Set value" sid="986213532125572" type="System">
+                                    <param id="0" name="Variable">DB_BintangLevel1</param>
+                                    <param id="1" name="Value">Kuis_Nyawa</param>
+                                </action>
+                                <action id="0" name="Set item" sid="446997945635747" type="LocalStorage">
+                                    <param id="0" name="Key">&quot;DB_BintangLevel1&quot;</param>
+                                    <param id="1" name="Value">DB_BintangLevel1</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                        <event-block sid="401303817253244">
+                            <conditions>
+                                <condition id="-14" name="Compare variable" sid="985933986919539" type="System">
+                                    <param id="0" name="Variable">DB_LevelDipilih</param>
+                                    <param id="1" name="Comparison">0</param>
+                                    <param id="2" name="Value">2</param>
+                                </condition>
+                                <condition id="-14" name="Compare variable" sid="920476075258193" type="System">
+                                    <param id="0" name="Variable">Kuis_Nyawa</param>
+                                    <param id="1" name="Comparison">4</param>
+                                    <param id="2" name="Value">DB_BintangLevel2</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="-9" name="Set value" sid="158879368392194" type="System">
+                                    <param id="0" name="Variable">DB_BintangLevel2</param>
+                                    <param id="1" name="Value">Kuis_Nyawa</param>
+                                </action>
+                                <action id="0" name="Set item" sid="927471493977958" type="LocalStorage">
+                                    <param id="0" name="Key">&quot;DB_BintangLevel2&quot;</param>
+                                    <param id="1" name="Value">DB_BintangLevel2</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                        <event-block sid="254370587184009">
+                            <conditions>
+                                <condition id="-14" name="Compare variable" sid="928505374426757" type="System">
+                                    <param id="0" name="Variable">DB_LevelDipilih</param>
+                                    <param id="1" name="Comparison">0</param>
+                                    <param id="2" name="Value">3</param>
+                                </condition>
+                                <condition id="-14" name="Compare variable" sid="525432519273823" type="System">
+                                    <param id="0" name="Variable">Kuis_Nyawa</param>
+                                    <param id="1" name="Comparison">4</param>
+                                    <param id="2" name="Value">DB_BintangLevel3</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="-9" name="Set value" sid="626966083981714" type="System">
+                                    <param id="0" name="Variable">DB_BintangLevel3</param>
+                                    <param id="1" name="Value">Kuis_Nyawa</param>
+                                </action>
+                                <action id="0" name="Set item" sid="155488079787633" type="LocalStorage">
+                                    <param id="0" name="Key">&quot;DB_BintangLevel3&quot;</param>
+                                    <param id="1" name="Value">DB_BintangLevel3</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                        <event-block sid="439563625728409">
+                            <conditions>
+                                <condition id="-14" name="Compare variable" sid="761829548432570" type="System">
+                                    <param id="0" name="Variable">DB_SfxAktif</param>
+                                    <param id="1" name="Comparison">0</param>
+                                    <param id="2" name="Value">1</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="0" name="Play" sid="912077099822563" type="Audio">
+                                    <param id="0" name="Audio file">sfx_menang</param>
+                                    <param id="2" name="Loop">0</param>
+                                    <param id="3" name="Volume">0</param>
+                                    <param id="1" name="Tag (optional)">&quot;sfx&quot;</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                    </sub-events>
+                </event-block>
+                <event-block sid="173524803244220">
+                    <conditions>
+                        <condition id="-22" name="Else" sid="183583966866079" type="System" />
+                    </conditions>
+                    <actions>
+                        <action id="-10" name="Add to" sid="696430328841455" type="System">
+                            <param id="0" name="Variable">Kuis_NoSoal</param>
+                            <param id="1" name="Value">1</param>
+                        </action>
+                        <action id="-3" name="Set position" sid="450856463182570" type="Char_Petualang">
+                            <param id="0" name="X">140</param>
+                            <param id="1" name="Y">500</param>
+                        </action>
+                        <action id="4" name="Set animation" sid="105047357610952" type="Char_Petualang">
+                            <param id="0" name="Animation">&quot;Jalan&quot;</param>
+                            <param id="1" name="From">1</param>
+                        </action>
+                        <action id="6" name="Set speed" sid="650439110449156" type="Char_Petualang">
+                            <param id="0" name="Speed">6</param>
+                        </action>
+                        <action id="0" name="Set text" sid="386254031503083" type="Txt_PosSoal">
+                            <param id="0" name="Text">&quot;Pos Soal &quot; &amp; Kuis_NoSoal &amp; &quot; / 10&quot;</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="401483075243146" type="System">
+                            <param id="0" name="Variable">Kuis_StatusFase</param>
+                            <param id="1" name="Value">&quot;Jalan&quot;</param>
+                        </action>
+                    </actions>
+                </event-block>
+            </sub-events>
+        </event-block>
+        <event-block sid="530019714716941">
+            <conditions>
+                <condition id="3" name="On touched object" sid="283321398005624" type="Touch">
+                    <param id="0" name="Object">Btn_LanjutHasil</param>
+                </condition>
+                <condition id="-9" name="Layer is visible" sid="776558540820833" type="System">
+                    <param id="0" name="Layer">&quot;Popup_HasilLevel&quot;</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="6" name="Stop" sid="989217601914516" type="Audio">
+                    <param id="0" name="Tag">&quot;bgm_kuis&quot;</param>
+                </action>
+                <action id="-2" name="Go to layout" sid="923234283585421" type="System">
+                    <param id="0" name="Layout">L_MenuUtama</param>
+                </action>
+            </actions>
+            <sub-events>
+                <event-block sid="610430263208243">
+                    <conditions>
+                        <condition id="-14" name="Compare variable" sid="685977149308135" type="System">
+                            <param id="0" name="Variable">DB_SfxAktif</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">1</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="0" name="Play" sid="587909411195279" type="Audio">
+                            <param id="0" name="Audio file">sfx_benar</param>
+                            <param id="2" name="Loop">0</param>
+                            <param id="3" name="Volume">0</param>
+                            <param id="1" name="Tag (optional)">&quot;sfx&quot;</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="196523667405860">
+                    <conditions>
+                        <condition id="-14" name="Compare variable" sid="220273384525828" type="System">
+                            <param id="0" name="Variable">DB_LevelDipilih</param>
+                            <param id="1" name="Comparison">2</param>
+                            <param id="2" name="Value">3</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="-10" name="Add to" sid="495808703597660" type="System">
+                            <param id="0" name="Variable">DB_LevelDipilih</param>
+                            <param id="1" name="Value">1</param>
+                        </action>
+                        <action id="6" name="Stop" sid="122310465712551" type="Audio">
+                            <param id="0" name="Tag">&quot;bgm_kuis&quot;</param>
+                        </action>
+                        <action id="-26" name="Restart layout" sid="328154846729365" type="System" />
+                    </actions>
+                </event-block>
+                <event-block sid="490642393559267">
+                    <conditions>
+                        <condition id="-22" name="Else" sid="311449782694786" type="System" />
+                    </conditions>
+                    <actions>
+                        <action id="6" name="Stop" sid="780967644867790" type="Audio">
+                            <param id="0" name="Tag">&quot;bgm_kuis&quot;</param>
+                        </action>
+                        <action id="-2" name="Go to layout" sid="717407913864903" type="System">
+                            <param id="0" name="Layout">L_PilihLevel</param>
+                        </action>
+                    </actions>
+                </event-block>
+            </sub-events>
+        </event-block>
+        <event-block sid="468919176573242">
+            <conditions>
+                <condition id="3" name="On touched object" sid="695803006807153" type="Touch">
+                    <param id="0" name="Object">Btn_MenuHasil</param>
+                </condition>
+                <condition id="-9" name="Layer is visible" sid="743878048339665" type="System">
+                    <param id="0" name="Layer">&quot;Popup_HasilLevel&quot;</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="6" name="Stop" sid="931132934028382" type="Audio">
+                    <param id="0" name="Tag">&quot;bgm_kuis&quot;</param>
+                </action>
+                <action id="-2" name="Go to layout" sid="848603633069978" type="System">
+                    <param id="0" name="Layout">L_MenuUtama</param>
+                </action>
+            </actions>
+            <sub-events>
+                <event-block sid="247588131281850">
+                    <conditions>
+                        <condition id="-14" name="Compare variable" sid="131420061900514" type="System">
+                            <param id="0" name="Variable">DB_SfxAktif</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">1</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="0" name="Play" sid="507446869208024" type="Audio">
+                            <param id="0" name="Audio file">sfx_benar</param>
+                            <param id="2" name="Loop">0</param>
+                            <param id="3" name="Volume">0</param>
+                            <param id="1" name="Tag (optional)">&quot;sfx&quot;</param>
+                        </action>
+                    </actions>
+                </event-block>
+            </sub-events>
+        </event-block>
+        <event-block sid="784570865609292">
+            <conditions>
+                <condition id="3" name="On touched object" sid="548543783630040" type="Touch">
+                    <param id="0" name="Object">Btn_UlangiGameOver</param>
+                </condition>
+                <condition id="-9" name="Layer is visible" sid="292202552217812" type="System">
+                    <param id="0" name="Layer">&quot;Popup_GameOver&quot;</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="6" name="Stop" sid="293214389730771" type="Audio">
+                    <param id="0" name="Tag">&quot;bgm_kuis&quot;</param>
+                </action>
+                <action id="-26" name="Restart layout" sid="124428357812590" type="System" />
+            </actions>
+            <sub-events>
+                <event-block sid="235837588875769">
+                    <conditions>
+                        <condition id="-14" name="Compare variable" sid="207005108149274" type="System">
+                            <param id="0" name="Variable">DB_SfxAktif</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">1</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="0" name="Play" sid="576282244202247" type="Audio">
+                            <param id="0" name="Audio file">sfx_benar</param>
+                            <param id="2" name="Loop">0</param>
+                            <param id="3" name="Volume">0</param>
+                            <param id="1" name="Tag (optional)">&quot;sfx&quot;</param>
+                        </action>
+                    </actions>
+                </event-block>
+            </sub-events>
+        </event-block>
+        <event-block sid="946040729940587">
+            <conditions>
+                <condition id="3" name="On touched object" sid="911560062423608" type="Touch">
+                    <param id="0" name="Object">Btn_MenuGameOver</param>
+                </condition>
+                <condition id="-9" name="Layer is visible" sid="373886328803570" type="System">
+                    <param id="0" name="Layer">&quot;Popup_GameOver&quot;</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="6" name="Stop" sid="361843709951704" type="Audio">
+                    <param id="0" name="Tag">&quot;bgm_kuis&quot;</param>
+                </action>
+                <action id="-2" name="Go to layout" sid="210536857141386" type="System">
+                    <param id="0" name="Layout">L_MenuUtama</param>
+                </action>
+            </actions>
+            <sub-events>
+                <event-block sid="700947638084626">
+                    <conditions>
+                        <condition id="-14" name="Compare variable" sid="449617260913722" type="System">
+                            <param id="0" name="Variable">DB_SfxAktif</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">1</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="0" name="Play" sid="112385907101453" type="Audio">
+                            <param id="0" name="Audio file">sfx_benar</param>
+                            <param id="2" name="Loop">0</param>
+                            <param id="3" name="Volume">0</param>
+                            <param id="1" name="Tag (optional)">&quot;sfx&quot;</param>
+                        </action>
+                    </actions>
+                </event-block>
+            </sub-events>
+        </event-block>
+        <event-block sid="978126866919438">
+            <conditions>
+                <condition id="3" name="On touched object" sid="976226701957963" type="Touch">
+                    <param id="0" name="Object">Btn_HomeKuis</param>
+                </condition>
+                <condition id="-9" name="Layer is visible" sid="212585122203757" type="System">
+                    <param id="0" name="Layer">&quot;UI_Kuis&quot;</param>
+                </condition>
+                <condition id="-9" inverted="1" name="Layer is visible" sid="343686389054476" type="System">
+                    <param id="0" name="Layer">&quot;Popup_Pembahasan&quot;</param>
+                </condition>
+                <condition id="-9" inverted="1" name="Layer is visible" sid="859814676467115" type="System">
+                    <param id="0" name="Layer">&quot;Popup_Keluar&quot;</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="-4" name="Set layer visible" sid="998513862137413" type="System">
+                    <param id="0" name="Layer">&quot;Popup_Keluar&quot;</param>
+                    <param id="1" name="Visibility">1</param>
+                </action>
+            </actions>
+            <sub-events>
+                <event-block sid="877452904296927">
+                    <conditions>
+                        <condition id="-14" name="Compare variable" sid="122641826750872" type="System">
+                            <param id="0" name="Variable">DB_SfxAktif</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">1</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="0" name="Play" sid="349743418845235" type="Audio">
+                            <param id="0" name="Audio file">sfx_benar</param>
+                            <param id="2" name="Loop">0</param>
+                            <param id="3" name="Volume">0</param>
+                            <param id="1" name="Tag (optional)">&quot;sfx&quot;</param>
+                        </action>
+                    </actions>
+                </event-block>
+            </sub-events>
+        </event-block>
+        <event-block sid="109258334141061">
+            <conditions>
+                <condition id="3" name="On touched object" sid="577067711866269" type="Touch">
+                    <param id="0" name="Object">Btn_YaKeluar</param>
+                </condition>
+                <condition id="-9" name="Layer is visible" sid="548184266073246" type="System">
+                    <param id="0" name="Layer">&quot;Popup_Keluar&quot;</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="6" name="Stop" sid="618214501592143" type="Audio">
+                    <param id="0" name="Tag">&quot;bgm_kuis&quot;</param>
+                </action>
+                <action id="-2" name="Go to layout" sid="174856033928114" type="System">
+                    <param id="0" name="Layout">L_MenuUtama</param>
+                </action>
+            </actions>
+            <sub-events>
+                <event-block sid="571457272146657">
+                    <conditions>
+                        <condition id="-14" name="Compare variable" sid="121857233547626" type="System">
+                            <param id="0" name="Variable">DB_SfxAktif</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">1</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="0" name="Play" sid="128775231550187" type="Audio">
+                            <param id="0" name="Audio file">sfx_benar</param>
+                            <param id="2" name="Loop">0</param>
+                            <param id="3" name="Volume">0</param>
+                            <param id="1" name="Tag (optional)">&quot;sfx&quot;</param>
+                        </action>
+                    </actions>
+                </event-block>
+            </sub-events>
+        </event-block>
+        <event-block sid="390005009834991">
+            <conditions>
+                <condition id="3" name="On touched object" sid="325360532182089" type="Touch">
+                    <param id="0" name="Object">Btn_BatalKeluar</param>
+                </condition>
+                <condition id="-9" name="Layer is visible" sid="221100072377096" type="System">
+                    <param id="0" name="Layer">&quot;Popup_Keluar&quot;</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="-4" name="Set layer visible" sid="486582618674064" type="System">
+                    <param id="0" name="Layer">&quot;Popup_Keluar&quot;</param>
+                    <param id="1" name="Visibility">0</param>
+                </action>
+            </actions>
+            <sub-events>
+                <event-block sid="533484001500295">
+                    <conditions>
+                        <condition id="-14" name="Compare variable" sid="403730639095539" type="System">
+                            <param id="0" name="Variable">DB_SfxAktif</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">1</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="0" name="Play" sid="301127973395929" type="Audio">
+                            <param id="0" name="Audio file">sfx_benar</param>
+                            <param id="2" name="Loop">0</param>
+                            <param id="3" name="Volume">0</param>
+                            <param id="1" name="Tag (optional)">&quot;sfx&quot;</param>
+                        </action>
+                    </actions>
+                </event-block>
+            </sub-events>
+        </event-block>
+        <event-block sid="413787891572753">
+            <conditions>
+                <condition id="3" name="On touched object" sid="686988896739517" type="Touch">
+                    <param id="0" name="Object">Btn_TutupKeluar</param>
+                </condition>
+                <condition id="-9" name="Layer is visible" sid="832704573604672" type="System">
+                    <param id="0" name="Layer">&quot;Popup_Keluar&quot;</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="-4" name="Set layer visible" sid="321601987188034" type="System">
+                    <param id="0" name="Layer">&quot;Popup_Keluar&quot;</param>
+                    <param id="1" name="Visibility">0</param>
+                </action>
+            </actions>
+            <sub-events>
+                <event-block sid="687995784503952">
+                    <conditions>
+                        <condition id="-14" name="Compare variable" sid="371705745127886" type="System">
+                            <param id="0" name="Variable">DB_SfxAktif</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">1</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="0" name="Play" sid="913673184541523" type="Audio">
+                            <param id="0" name="Audio file">sfx_benar</param>
+                            <param id="2" name="Loop">0</param>
+                            <param id="3" name="Volume">0</param>
+                            <param id="1" name="Tag (optional)">&quot;sfx&quot;</param>
+                        </action>
+                    </actions>
+                </event-block>
+            </sub-events>
+        </event-block>
+    </events>
+</c2eventsheet>

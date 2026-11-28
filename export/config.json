@@ -1,0 +1,37 @@
+﻿{
+	"id": "com.mila.fotosintesis",
+	"version": "1.0.0.0",
+	"name": "Petualangan Fotosintesis",
+	"description": "Game edukasi kuis petualangan 2D berbasis Android yang dirancang untuk membantu siswa kelas IV SD memahami materi IPAS tentang fotosintesis melalui alur belajar yang interaktif dan menyenangkan.",
+	"author": "Mila Sovia",
+	"email": "mila@gmail.com",
+	"website": "",
+	"fullscreen": "true",
+	"useragent": null,
+	"orientation": "landscape",
+	"icons": [{
+		"src": "www/icon-256.png",
+		"width": 256,
+		"height": 256,
+		"density": "xxxhdpi"
+	}, {
+		"src": "www/icon-128.png",
+		"width": 128,
+		"height": 128,
+		"density": "xhdpi"
+	}],
+	"plugins": [
+		{ "id": "cordova-custom-config", "version": null },
+		{ "id": "cordova-plugin-statusbar", "version": null },
+		{ "id": "cordova-plugin-whitelist", "version": null }
+	],
+	"android": {
+		"min": 23,
+		"target": 26,
+		"plugins": []
+	},
+	"ios": {
+		"target": "8.0",
+		"plugins": []
+	}
+}
